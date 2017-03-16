@@ -1,7 +1,5 @@
 TODO:
 
-- Make a DNS daemon that blocks advertising domains and forwards requests.
-- Implement rate limit in SMTP/DNS daemons too.
 - Copy "mysock" software into the project.
 - Let feature self test run periodically and report failures via email.
 - Keep track of most recently logged messages, and report them in system information API.
@@ -12,6 +10,8 @@ TODO:
 - Can notification bridge gets the original command without any prefix removed?
 
 DONE:
+- Make a DNS daemon that blocks advertising domains and forwards requests.
+- Implement rate limit in SMTP/DNS daemons too.
 - Make an SMTP daemon that forward incoming mails and process feature commands among them.
 - Make a telegram frontend.
 - Ask external services to find out server's own IP and respond in HTTP.
