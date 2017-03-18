@@ -1,6 +1,5 @@
 TODO:
 
-- Copy "mysock" software into the project.
 - Let feature self test run periodically and report failures via email.
 - Keep track of most recently logged messages, and report them in system information API.
 - Make a centralised log facility that buffers log for up to a second and merge repetitive messages.
@@ -10,6 +9,7 @@ TODO:
 - Can notification bridge gets the original command without any prefix removed?
 
 DONE:
+- Copy "mysock" software into the project.
 - Make a DNS daemon that blocks advertising domains and forwards requests.
 - Implement rate limit in SMTP/DNS daemons too.
 - Make an SMTP daemon that forward incoming mails and process feature commands among them.
