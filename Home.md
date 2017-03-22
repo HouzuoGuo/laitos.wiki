@@ -1,6 +1,6 @@
 TODO:
 - Get rid of that 2015 oauth client and write a simplified lib.
-- Browse bitbucket repositories via HTTP.
+- Browse gitlab repositories via HTTP.
 - Implement IMAP folder list and mail reading.
 
 DONE:
