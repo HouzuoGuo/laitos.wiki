@@ -1,4 +1,5 @@
 TODO:
+- Implement DNS over TCP.
 - Get rid of that 2015 oauth client and write a simplified lib.
 - Browse gitlab repositories via HTTP.
 - Implement IMAP folder list and mail reading.
