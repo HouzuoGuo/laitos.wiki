@@ -1,10 +1,10 @@
 TODO:
 - Implement DNS over TCP.
 - Get rid of that 2015 oauth client and write a simplified lib.
-- Browse gitlab repositories via HTTP.
 - Implement IMAP folder list and mail reading.
 
 DONE:
+- Browse gitlab repositories via HTTP.
 - Let feature self test run periodically and report failures via email.
 - Keep track of most recently logged messages, and report them in system information API.
 - Can notification bridge gets the original command without any prefix removed?
