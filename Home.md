@@ -1,9 +1,7 @@
-TODO:
+DONE:
 - Implement DNS over TCP.
 - Get rid of that 2015 oauth client and write a simplified lib.
 - Implement IMAP folder list and mail reading.
-
-DONE:
 - Browse gitlab repositories via HTTP.
 - Let feature self test run periodically and report failures via email.
 - Keep track of most recently logged messages, and report them in system information API.
