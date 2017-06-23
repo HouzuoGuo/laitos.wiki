@@ -5,3 +5,4 @@
 - Implement 2FA code generator, check out [this project](https://github.com/pcarrier/gauth).
 - Avoid opening a new TCP connection per each TCP DNS request.
 - Use Chromium instead of PhantomJS in server side web browser.
+- Document how to use the features.
