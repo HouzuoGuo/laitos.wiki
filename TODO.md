@@ -1,5 +1,4 @@
 - Avoid opening a new TCP connection per each TCP DNS request.
 - Use Chromium instead of PhantomJS in server side web browser.
 - Automatically tune system parameters and GOMAXPROCS in order to better utilise system resource.
-- While stopping conflicting daemons, prevent stuck daemon actions by timing out those external commands.
 - Document how to use the features.
