@@ -1,2 +1,0 @@
-- Use Chromium instead of PhantomJS in server side web browser.
-- Document how to use the features.
