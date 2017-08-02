@@ -16,7 +16,7 @@ TODO: Make some screenshots.
   * Supports TLS for communication secrecy.
 - Web server
   * Serves static HTML file for a home page.
-  * Serves file directories (HTML/CSS and more) for a rich personal web site. 
+  * Serves file directories (HTML/CSS and more) for a rich personal web site.
 - More web services that help you to:
   * Browse and download files from personal GitLab projects.
   * Use all features in an interactive web form.
@@ -29,7 +29,7 @@ TODO: Make some screenshots.
   * Secures communication via infrastructure provided by Telegram Messenger LLP.
 - Plain-text protocol daemon
   * Provides users access to all features.
-  * Compatible with telnet clients. 
+  * Compatible with telnet clients.
 - System maintenance
   * Patches system for security updates.
   * Checks health status and gather traffic statics from all daemons.
