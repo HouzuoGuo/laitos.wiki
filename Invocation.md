@@ -27,7 +27,7 @@ Note that:
   * dnsd - Ad-blocking DNS server
   * httpd - Web server secured by TLS certificate
   * insecurehttpd - Web server without encryption
-  * mailp - Text mail processor (note the [special usage](https://github.com/HouzuoGuo/laitos/wiki/Text%20Mail%20Processor))
+  * mailp - Text mail processor (note the [special usage](https://github.com/HouzuoGuo/laitos/wiki/Text-mail-processor))
   * maintenance - System maintenance and health reports
   * smtpd - Mail server
   * telegram - Telegram messenger chat bot
@@ -69,4 +69,4 @@ The following command line flags are optional:
 
 ## Public cloud
 
-For deploying on Amazon/Azure/Google cloud, check out these [tips](https://github.com/HouzuoGuo/laitos/wiki/Public%20cloud).
+For deploying on Amazon/Azure/Google cloud, check out these [tips](https://github.com/HouzuoGuo/laitos/wiki/Public-cloud).
