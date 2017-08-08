@@ -38,7 +38,7 @@ Note that:
   * `maintenance` - System maintenance and health reports
   * `smtpd` - Mail server
   * `telegram` - Telegram messenger chat bot
-- There is no individual ON-OFF switch for toolbox features. Once configured, they are are automatically available to daemons.
+- There is not any individual ON-OFF switch for toolbox features. Once configured, they are are automatically available to daemons.
   
 ## Advanced start
 The following command options are optional:
@@ -56,8 +56,8 @@ The following command options are optional:
     <td>
         Automatically disable the following system softwares that may run into resource conflict:<br>
         <ul>
-            <li>Apache web server</li>
-            <li>Bind DNS server</li>
+            <li>apache web server</li>
+            <li>bind DNS server</li>
             <li>lighttpd web server</li>
             <li>postfix mail server</li>
             <li>sendmail mail server</li>
