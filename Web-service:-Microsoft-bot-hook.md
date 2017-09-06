@@ -1,4 +1,4 @@
-# Web service: Twilio telephone/SMS hook
+# Web service: Microsoft bot hook
 
 ## Introduction
 Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the web service is triggered
