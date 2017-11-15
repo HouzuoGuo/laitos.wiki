@@ -64,7 +64,7 @@ Here is an example configuration that also checks the port status of mail(25), D
 ## Run
 Tell laitos to run periodic system maintenance in the command line:
 
-    sudo ./laitos -config <CONFIG FILE> -frontend ...,maintenance,...
+    sudo ./laitos -config <CONFIG FILE> -daemons ...,maintenance,...
 
 ## Usage
 System maintenance is run automatically 10 minutes after laitos daemon starts up, and then at regular interval
@@ -78,8 +78,8 @@ System maintenance does not have to run too often. Running at interval of 12 hou
 
 The additional softwares installed during maintenance are:
 - Dependencies of PhantomJS, used by [browser-in-browser](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-browser-in-browser)
-  and [interactive web browser](https://github.com/HouzuoGuo/laitos/wiki/Toolbox:-interactive-web-browser). The two
-  features may not function properly until system maintenance has run for the first time.
+  and [text-based interactive web browser](https://github.com/HouzuoGuo/laitos/wiki/Toolbox:-interactive-web-browser).
+  The two features may not function properly until system maintenance has run for the first time.
 - Utilities for synchronising system clock.
 - Zip file tools that are useful for maintaining application bundles for [public cloud](https://github.com/HouzuoGuo/laitos/wiki/Public-cloud).
 - Network diagnosis tools.
