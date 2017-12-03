@@ -10,3 +10,4 @@
 - Mention personal info settings in send-mail feature.
 - Put lsof and whois into list of softwares installed during maintenance.
 - Mention default settings in all daemons.
+- Mention default settings in IMAP connection and browser instance settings.
