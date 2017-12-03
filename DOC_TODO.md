@@ -9,4 +9,4 @@
 - Mention that 2FA and aes-decrypt commands will be concealed from log output.
 - Mention personal info settings in send-mail feature.
 - Put lsof and whois into list of softwares installed during maintenance.
-- Mention DNS daemon default settings and optional Forwarders settings.
+- Mention default settings in all daemons.
