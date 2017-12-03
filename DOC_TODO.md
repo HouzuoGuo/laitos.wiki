@@ -5,8 +5,8 @@
 - Change RateLimit into PerUserLimit in Telegram bot doc.
 - Remove mention of self tests in HTTP info handler doc.
 - Mention that HTTP handlers are also tested during the maintenance routine.
-- Remove DNS forwarder configuration from DNS daemon doc (forwarders are now built-in).
 - Mention the now four sources for DNS black lists (up from two).
 - Mention that 2FA and aes-decrypt commands will be concealed from log output.
 - Mention personal info settings in send-mail feature.
-- Put lsof into list of softwares installed during maintenance.
+- Put lsof and whois into list of softwares installed during maintenance.
+- Mention DNS daemon default settings and optional Forwarders settings.
