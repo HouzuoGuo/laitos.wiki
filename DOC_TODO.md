@@ -8,7 +8,7 @@
 - Mention the now four sources for DNS black lists (up from two).
 - Mention that 2FA and aes-decrypt commands will be concealed from log output.
 - Mention personal info settings in send-mail feature.
-- Put lsof and whois into list of softwares installed during maintenance.
+- Put lsof, whois, vim, and sudo into list of softwares installed during maintenance.
 - Mention default settings in all daemons.
 - Mention default settings in IMAP connection and browser instance settings.
 - Mention how message digest default value (md5 in v1.0.1 vs unknown in v1.1) in openssl command line may result in operational challenges.
