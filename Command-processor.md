@@ -10,15 +10,15 @@ The following daemon components have an embedded command processor to let users 
 - Web service [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Microsoft-bot-hook)
 
 To use toolbox feature via a daemon, the following events take place:
-1. Input a command. For example, web server collects input in an HTML form, and mail server collects input from incoming
-   mail content.
+1. Input a command. For example, HTML form submission collected via web server, and mail content including a command
+   reaches to mail server.
 2. Filter command through `PINAndShortcuts` mechanism - match access password (PIN) and translate shortcut entries.
 3. Filter it further through `TranslateSequences` mechanism - replace sequence of characters by another sequence.
 4. Execute toolbox feature identified by the `prefix` name, and give the parameters to the toolbox feature as context.
    Once done, the result is presented in an easy-to-read text.
 5. Filter the result through `LintText` mechanism - compact and clean result text when necessary.
 6. If result is empty, inform user by replacing it to `EMPTY OUTPUT`.
-7. Notify user the command input and result via Email.
+7. Notify user the command input and result via Email
 
 ## Configuration
 Construct the following objects under JSON key (e.g. `HTTPFilters`, `MailFilters`) named by individual daemon - you may
@@ -95,7 +95,7 @@ Mandatory `LintText` - compact and clean command result:
 </tr>
 </table>
 
-Optional `NotifyViaEmail` - send notification Email for the command input and result: 
+Optional `NotifyViaEmail` - send notification Email for the command input and result:
 <table>
 <tr>
     <th>Property</th>
@@ -146,7 +146,7 @@ and [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-ser
             "Recipients": ["howard@gmail.com", "howard@hotmail.com"]
         }
     },
-     
+
     ...
 }
 </pre>
@@ -238,3 +238,7 @@ Regarding toolbox usage via SMS/telephone:
   and restrict `MaxLength` to 160 - maximum length of a single SMS text.
 - Some mobile phones using pre-2007 design cannot input the pipe character `|` that is commonly used in system commands.
   To work around the issue, configure a `TranslateSequences` such as `["#/", "|"]`.
+
+Regarding mail notification and logging: the input of 2FA code generator and AES-encrypted content search are concealed
+from all mail notifications and log messages in order to protect their encryption key. However their command output will
+still appear as-is.

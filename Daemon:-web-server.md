@@ -9,47 +9,40 @@ Additionally, specialised web services such as [Twilio telephone/SMS hook](https
 are also hosted by the web server.
 
 ## Configuration
-Construct the following JSON object and place it under JSON key `HTTPDaemon` in configuration file. The following
-properties are mandatory:
+Construct the following JSON object and place it under JSON key `HTTPDaemon` in configuration file:
 <table>
 <tr>
     <th>Property</th>
     <th>Type</th>
     <th>Meaning</th>
+    <th>Default value</th>
 </tr>
 <tr>
     <td>Address</td>
     <td>string</td>
-    <td>The address network to listen to. It is usually "0.0.0.0", which means listen on all network interfaces.</td>
+    <td>The address network to listen on.</td>
+    <td>"0.0.0.0" - listen on all network interfaces.</td>
 </tr>
 <tr>
     <td>Port</td>
     <td>integer</td>
     <td>Port number to listen on. It is usually 443 for TLS-enabled server, or 80 for non-TLS server.</td>
+    <td>443 (if TLS is enabled) or 80 (if TLS is not enabled)</td>
 </tr>
 <tr>
-    <td>BaseRateLimit</td>
+    <td>PerIPLimit</td>
     <td>integer</td>
     <td>
-        How many visitors are to be expected in 10-seconds interval.
+        Maximum number of visits a visitor (identified by IP) may make in a second.
         <br/>
-        The number acts as a multiplier in initialising rate limit of file, directory, and web service access. 
+        The number acts as a multiplier in initialising rate limit of file, directory, and web service access.
     </td>
+    <td> 5 - resonable for a personal website</td>
 </tr>
 <tr>
     <td>ServeDirectories</td>
     <td>{"/the/url/location": "/path/to/directory"...}</td>
     <td>Serve the directories at the specified URL location. The prefix slash in URL location string is mandatory.</td>
-</tr>
-</table>
-
-The following properties are optional under JSON key `HTTPDaemon`:
-
-<table>
-<tr>
-    <th>Property</th>
-    <th>Type</th>
-    <th>Meaning</th>
 </tr>
 <tr>
     <td>TLSCertPath</td>
@@ -59,11 +52,12 @@ The following properties are optional under JSON key `HTTPDaemon`:
         <br/>
         The file may contain a certificate chain with server certificate on top and CA authority toward bottom.
     </td>
+    ><td>(Not enabled by default)</td>
 </tr>
 <tr>
     <td>TLSKeyPath</td>
     <td>string</td>
-    <td>Absolute or relative path to PEM-encoded TLS certificate key.</td>
+    <td>(Not enabled by default) Absolute or relative path to PEM-encoded TLS certificate key.</td>
 </tr>
 </table>
 
@@ -111,12 +105,12 @@ Here is an example setup that hosts a home page and media files:
     },
     "HTTPHandlers": {
         ...
-        
+
         "IndexEndpointConfig": {
             "HTMLFilePath": "index.html"
         },
         "IndexEndpoints": ["/", "/index.html"],
-        
+
         ...
     },
 
@@ -127,12 +121,12 @@ Here is an example setup that hosts a home page and media files:
 ## Run
 Tell laitos to run web server in the command line:
 
-    sudo ./laitos -config <CONFIG FILE> -frontend ...,httpd,...
+    sudo ./laitos -config <CONFIG FILE> -daemonssimple ...,httpd,...
 
 If TLS is enabled on the web server and the site should also be accessible via plain HTTP, then tell laitos to start one
 more server:
 
-    sudo ./laitos -config <CONFIG FILE> -frontend ...,httpd,insecurehttpd,...
+    sudo ./laitos -config <CONFIG FILE> -daemons ...,httpd,insecurehttpd,...
 
 The plain HTTP server listens on hard-coded port 80, it shares configuration with the TLS-enabled web daemon, which
 means it serves all HTML files, file directories, and special handles.
@@ -200,13 +194,13 @@ Use a web browser to visit laitos web server on your domain name, pay special at
 1. The home page HTML is slightly processed in this way:
     - `#LAITOS_CLIENTADDR` is substituted to visitor's IP address.
     - `#LAITOS_3339TIME` is substituted to current system date and time.
-    
+
     For example, the following HTML snippet:
-    
+
         <p>Welcome, visitor! Your IP is #LAITOS_CLIENTADDR and the time is now #LAITOS_3339TIME.</p>
-    
+
     Will be rendered as (IP and time are examples):
-    
+
         <p>Welcome, visitor! Your IP is 41.156.72.9 and the time is now 2017-08-22T15:04:05Z07:00</p>
 2. When you access specialised web services via the plain HTTP daemon, your will be warned about this usage of
    unencrypted HTTP connection. The warning comes in an authentication dialog that accepts any username password input.
