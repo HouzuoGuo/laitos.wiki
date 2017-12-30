@@ -1,4 +1,4 @@
-# Toolbox feature: making calls and send SMS
+# Toolbox feature: make calls and send SMS
 
 ## Introduction
 Via any of enabled laitos daemons, you may leave a voice message to friends and send them SMS.
