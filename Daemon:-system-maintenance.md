@@ -81,7 +81,7 @@ System maintenance does not have to run too often. Let it run daily is usually g
 
 The additional softwares installed during maintenance are:
 - Dependencies of PhantomJS, used by [browser-in-browser](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-browser-in-browser)
-  and [text-based interactive web browser](https://github.com/HouzuoGuo/laitos/wiki/Toolbox:-interactive-web-browser).
+  and [text-based interactive web browser](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-interactive-web-browser).
   The two features may not function properly until system maintenance has run for the first time.
 - Clock synchronisation tools.
 - Zip file manipulation tools.
