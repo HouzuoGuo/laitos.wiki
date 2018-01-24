@@ -43,6 +43,7 @@ Construct the following JSON object and place it under JSON key `HTTPDaemon` in 
     <td>ServeDirectories</td>
     <td>{"/the/url/location": "/path/to/directory"...}</td>
     <td>Serve the directories at the specified URL location. The prefix slash in URL location string is mandatory.</td>
+    <td></td>
 </tr>
 <tr>
     <td>TLSCertPath</td>
@@ -57,7 +58,8 @@ Construct the following JSON object and place it under JSON key `HTTPDaemon` in 
 <tr>
     <td>TLSKeyPath</td>
     <td>string</td>
-    <td>(Not enabled by default) Absolute or relative path to PEM-encoded TLS certificate key.</td>
+    <td>Absolute or relative path to PEM-encoded TLS certificate key.</td>
+    <td>(Not enabled by default)</td>
 </tr>
 </table>
 
