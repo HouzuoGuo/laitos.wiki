@@ -52,7 +52,7 @@ Construct the following JSON object and place it under JSON key `HTTPDaemon` in 
         <br/>
         The file may contain a certificate chain with server certificate on top and CA authority toward bottom.
     </td>
-    ><td>(Not enabled by default)</td>
+    <td>(Not enabled by default)</td>
 </tr>
 <tr>
     <td>TLSKeyPath</td>
@@ -91,9 +91,6 @@ Here is an example setup that hosts a home page and media files:
     ...
 
     "HTTPDaemon": {
-        "Address": "0.0.0.0",
-        "BaseRateLimit": 3,
-        "Port": 443,
         "TLSCertPath": "howard-dot-net.crt",
         "TLSKeyPath": "howard-dot-net.key",
         "ServeDirectories": {
