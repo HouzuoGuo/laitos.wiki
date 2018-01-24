@@ -43,7 +43,7 @@ Construct the following JSON object and place it under JSON key `HTTPDaemon` in 
     <td>ServeDirectories</td>
     <td>{"/the/url/location": "/path/to/directory"...}</td>
     <td>Serve the directories at the specified URL location. The prefix slash in URL location string is mandatory.</td>
-    <td></td>
+    <td>(Not used by default)</td>
 </tr>
 <tr>
     <td>TLSCertPath</td>
