@@ -31,7 +31,7 @@ Here is an example:
          "RSS": {
               "Sources": [
                   "http://feeds.reuters.com/reuters/topNews",
-                  "http://rss.cnn.com/rss/edition.rss"
+                  "https://www.theguardian.com/uk/rss"
               ]
             },
 
