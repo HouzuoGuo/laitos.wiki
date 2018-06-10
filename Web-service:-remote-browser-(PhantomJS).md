@@ -1,4 +1,4 @@
-# Web service: browser-in-browser
+# Web service: remote browser (PhantomJS)
 
 ## Introduction
 Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the service renders websites
