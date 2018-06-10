@@ -20,7 +20,7 @@ configuration in [JSON](https://en.wikipedia.org/wiki/JSON). Keep in mind - with
 inactive.
 
 As an example, here we use laitos DNS server for a safer and ad-free web experience, and automatically keep server
-computer updated with latest softwares:
+computer updated with latest software:
 
     {
       "DNSDaemon": {
