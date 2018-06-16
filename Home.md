@@ -6,15 +6,15 @@
 
 _For all users:_
 
-<strong>laitos</strong> web server suite offers the simplest way to host your personal website, receive Emails, block
-ads and malicious websites at DNS level, plus many more. 
+**laitos** web server suite offers the simplest way to host your personal website, receive Emails, block ads and
+malicious websites at DNS level, plus many more. 
 
 _And for geeks:_
 
 As a professional geek, you would never want to be left without Internet access!
 
-For reliable <strong>Internet access via alternative infrastructures</strong> such as telephone, SMS, and satellite
-terminals, <strong>laitos</strong> has a comprehensive all-in-one toolkit for:
+For reliable **Internet access via alternative infrastructures** such as telephone, SMS, and satellite terminals,
+**laitos** has a comprehensive all-in-one toolkit for:
 
 - Keep in touch on Facebook and Twitter
 - Read news via RSS
@@ -29,13 +29,13 @@ terminals, <strong>laitos</strong> has a comprehensive all-in-one toolkit for:
 
 ## Highlights
 
-- <strong>Efficient</strong> - consume as little as 36MB of memory and 12MB of disk.
-- <strong>Portable</strong> - runs on all flavours of Linux and Unix.
-- <strong>Independent</strong> - reliable stand-alone operation with self healing and automated maintenance.
-- <strong>Hyped by Buzzwords</strong> - certified to run in any container, as well as PaaS, IaaS, *aaS.
+- **Efficient** - consume as little as 28MB of memory and 12MB of disk.
+- **Portable** - runs on all flavours of Linux and Unix.
+- **Independent** - reliable stand-alone operation with self healing and automated maintenance.
+- **Hyped by Buzzwords** - certified to run in any container, as well as PaaS, IaaS, *aaS.
 
-<strong>Did you know?</strong> one of laitos components gets you modern & rich web experience on nostalgic computers
-that run Windows 98! Explore more in the comprehensive [component list](https://github.com/HouzuoGuo/laitos/wiki/Component-list).
+**Did you know?** one of laitos components gets you modern & rich web experience on the nostalgic Mosaic browser running
+on Windows 95! Explore more in the comprehensive [component list](https://github.com/HouzuoGuo/laitos/wiki/Component-list).
 
 ## Get Started
 Download ready-to-use [latest release](https://github.com/HouzuoGuo/laitos/releases), then craft your own server with

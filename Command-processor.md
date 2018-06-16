@@ -3,8 +3,8 @@
 ## Introduction
 The following daemon components have an embedded command processor to let users use toolbox features:
 - [Mail server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-mail-server)
+- [Telnet server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telnet-server)
 - [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telegram-chat-bot)
-- [Plain-text sockets](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-plain-text-sockets)
 - Web service [invoke toolbox features in a form](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-toolbox-features-form)
 - Web service [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook)
 - Web service [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Microsoft-bot-hook)
