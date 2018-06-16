@@ -26,7 +26,7 @@ laitos components go into two categories:
     </tr>
     <tr>
         <td>Telnet server</td>
-        <td>The plain text telnet server provides unencrypted access to all toolbox features via TCP and UDP via basic tools such Telnet and HyperTerminal.</td>
+        <td>The plain text telnet server provides unencrypted access to all toolbox features via basic tools such Telnet and HyperTerminal.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telnet-server" target="_blank">Link</a></td>
     </tr>
     <tr>
