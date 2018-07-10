@@ -91,6 +91,7 @@ laitos can operate with the following Linux package managers for security update
 </table>
 2. Follow [outgoing mail configuration](https://github.com/HouzuoGuo/laitos/wiki/Outgoing-mail-configuration).
 
+
 Here is an example configuration that also checks whether mail(25), DNS(53), and HTTP(80, 443) daemons are working:
 <pre>
 {
