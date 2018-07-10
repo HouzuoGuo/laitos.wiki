@@ -48,7 +48,7 @@ laitos can operate with the following Linux package managers for security update
 </tr>
 <tr>
     <td>BlockSystemLoginExcept</td>
-    <td>array of Unix user name strings</td>
+    <td>array of user name strings</td>
     <td>Disable system users from logging in, except the names listed here.</td>
     <td>(Not used)</td>
 </tr>
@@ -73,7 +73,7 @@ laitos can operate with the following Linux package managers for security update
 <tr>
     <td>SetTimeZone</td>
     <td>time zone name string</td>
-    <td>Set system global time zone to this zone name (e.g. Europe/Helsinki).</td>
+    <td>Set system global time zone to this zone name (e.g. "Europe/Helsinki").</td>
     <td>(Not used)</td>
 </tr>
 <tr>
