@@ -49,7 +49,7 @@ laitos can operate with the following Linux package managers for security update
 <tr>
     <td>BlockSystemLoginExcept</td>
     <td>array of Unix user name strings</td>
-    <td>Disable these users by preventing them from logging in.</td>
+    <td>Disable system users from logging in, except the names listed here.</td>
     <td>(Not used)</td>
 </tr>
 <tr>
