@@ -59,6 +59,10 @@ Note that:
 laitos runs well on all popular cloud vendors. Check out these [tips](https://github.com/HouzuoGuo/laitos/wiki/Cloud-tips)
 for smoother deployment experience.
 
+## Deploy on Windows
+laitos is well tuned for running on Windows server and desktop. Check out this [PowerShell script](https://raw.githubusercontent.com/HouzuoGuo/laitos/master/extra/windows/setup.ps1)
+that helps to start laitos automatically as a background service.
+
 ## Advanced behaviours
 ### Supervisor
 laitos uses a built-in supervisor mechanism to restart main program in the unlikely event of crash. If under extremely
