@@ -117,7 +117,7 @@ Construct the following JSON object and place it under key `SNMPDaemon` in confi
 		<br/>
 		Be aware that the design of SNMP does not use encryption to protect this passphrase, it is transmitted in plain text.
 	</td>
-    <td>(no default)</td>
+    <td>(This is a mandatory property without a default value)</td>
 </tr>
 </table>
 
