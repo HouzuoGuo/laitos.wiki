@@ -150,7 +150,7 @@ Subsequently, use these commands to interact with laitos SNMP server, substitute
 
     # Retrieve all OIDs
     > snmpwalk -v2c -c my-telemetry-secret-access server-address 1.3.6.1.4.1.52535.121
-	iso.3.6.1.4.1.52535.121.100 = STRING: "100.200.300.400"
+	iso.3.6.1.4.1.52535.121.100 = STRING: "100.200.30.40"
 	iso.3.6.1.4.1.52535.121.101 = INTEGER: 1543480241
 	iso.3.6.1.4.1.52535.121.102 = INTEGER: 48680
 	iso.3.6.1.4.1.52535.121.103 = INTEGER: 4
