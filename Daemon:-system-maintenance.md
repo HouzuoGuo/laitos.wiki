@@ -118,6 +118,20 @@ laitos can operate with the following software managers for security updates and
     <td>(Not used)</td>
     <td>Linux</td>
 </tr>
+<tr>
+    <td>PreScriptWindows</td>
+    <td>string</td>
+    <td>Run this PowerShell script text prior to all other maintenance actions.</td>
+    <td>(Not used)</td>
+    <td>Windows</td>
+</tr>
+<tr>
+    <td>PreScriptUnix</td>
+    <td>string</td>
+    <td>Run this bourne-shell script text prior to all other maintenance actions.</td>
+    <td>(Not used)</td>
+    <td>Linux</td>
+</tr>
 </table>
 2. Follow [outgoing mail configuration](https://github.com/HouzuoGuo/laitos/wiki/Outgoing-mail-configuration).
 
