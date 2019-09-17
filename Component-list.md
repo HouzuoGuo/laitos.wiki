@@ -40,6 +40,11 @@ laitos components go into two categories:
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telnet-server" target="_blank">Link</a></td>
     </tr>
     <tr>
+        <td>Serial port communicator</td>
+        <td>Serial port communicator provides access to all toolbox features to serial port devices.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-serial-port-communicator" target="_blank">Link</a></td>
+    </tr>
+    <tr>
         <td>SNMP server</td>
         <td>SNMP server offers program statistics over industrial-standard network monitoring protocol.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-SNMP-server" target="_blank">Link</a></td>
