@@ -12,7 +12,7 @@ Daemon Components
 * [SNMP server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-SNMP-server)
 * [Simple IP services server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-simple-IP-services)
 * [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telegram-chat-bot)
-
+* [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-serial-port-communicator)
 
 Web Service Components
 * [GitLab browser](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-GitLab-browser)

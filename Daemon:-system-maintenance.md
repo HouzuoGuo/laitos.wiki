@@ -6,7 +6,7 @@ A summary report is generated after each run and delivered to designated Email r
 
 System maintenance tasks comprise:
 
-(For laitos itself)
+(For laitos)
 - Validate configuration (such as API credentials for Twitter) used by toolbox commands and HTTP handlers.
 - Collect latest daemon stats summary and collect latest log entries.
 - Install system software that are used by some of laitos components (such as remote controlled browser session).
@@ -27,9 +27,9 @@ System maintenance tasks comprise:
 
 laitos can operate with the following software managers for security updates and software installation:
 - `apt-get` (Debian, Ubuntu, etc)
-- `yum` (CentOS, Fedora, Redhat, ScientificLinux, etc)
+- `yum` (Amazon Linux, CentOS, RedHat, Fedora, etc)
 - `zypper` (openSUSE, SLES, SLED, etc)
-- `chocolatey` (Windows)
+- `chocolatey` (Windows server & desktop)
 
 ## Configuration
 1. Construct the following JSON object and place it under JSON key `Maintenance` in configuration file:
