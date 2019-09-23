@@ -6,7 +6,7 @@ but also provide advanced capabilities to satisfy the geeky nature inside of you
 laitos components go into three categories:
 - Daemons - web server, mail server, and chat bots. Daemons grant access to all toolbox features.
 - Rich web services - specialised web utilities for the web server.
-- Toolbox features - offer password-protected daemons access to emails, posting to Twitter, etc.
+- Toolbox features - offer PIN-protected daemons access to emails, posting to Twitter, etc.
 
 ## Daemons
 <table>
