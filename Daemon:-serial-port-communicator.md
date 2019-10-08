@@ -74,7 +74,7 @@ Tell laitos to run the daemon in the command line:
 
 ## Usage
 1. Configure serial port device to communicate at 1200 baud/second - this is often achieved by manipulating a physical switch or altering a device software setting.
-2.Connect the device to the computer running laitos software, laitos software continuously scans computer serial ports (determined by configuration `DeviceGlobPatterns`) to look for newly connected devices every 3 seconds.
+2. Connect the device to the computer running laitos software, laitos software continuously scans computer serial ports (determined by configuration `DeviceGlobPatterns`) to look for newly connected devices every 3 seconds.
 3. Wait for 3 seconds and then the serial port device may begin sending toolbox commands and read their command responses.
 
 ## Tips
