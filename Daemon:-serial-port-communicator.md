@@ -1,7 +1,7 @@
 # Daemon: serial port communicator
 
 ## Introduction
-The serial port communicator daemon continuously looks newly connected devices on serial ports and enables them to invoke toolbox commands at 1200 baud/second.
+The serial port communicator daemon continuously looks for newly connected devices on serial ports and enables them to invoke toolbox commands at 1200 baud/second.
 
 ## Configuration
 Construct the following JSON object and place it under key `SerialPortDaemon` in configuration file:
