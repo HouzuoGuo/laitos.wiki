@@ -99,7 +99,7 @@ Here is an example setup that hosts a home page and media files:
             "/media/videos": "/home/howard/CoolVideos",
             "/site/img": "/home/howard/WebsiteImages",
             "/site/css": "/home/howard/WebsiteCSS",
-            "/site/js": "/home/howard/WebsiteJavascript",
+            "/site/js": "/home/howard/WebsiteJavascript"
         }
     },
     "HTTPHandlers": {
