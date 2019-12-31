@@ -46,16 +46,16 @@ Note that:
   use `sudo` to ensure their proper operation.
 - Replace `<PATH TO JSON FILE>` by the path to your configuration file. Both absolute and relative paths are acceptable.
 - Replace `<LIST>` by daemon names to start. Use comma to separate names (e.g.`dnsd,smtpd,httpd`). Here are the options:
-  * [`dnsd`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-DNS-server) - DNS server for ad-free and safer browsing experience
-  * [`httpd`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server) - Web server secured by TLS certificate
-  * [`insecurehttpd`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server) - Web server without TLS encryption
-  * [`serialport`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-serial-port-communicator) - Serial port communicator
-  * [`simpleipsvcd`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-simple-IP-services) - Simple IP services
-  * [`smtpd`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-mail-server) - Mail server
-  * [`snmpd`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-SNMP-server) - Network management (program statistics) server
-  * [`telegram`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telegram-chat-bot) - Telegram messenger chat bot
-  * [`plainsocket`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telnet-server) - Access to toolbox features via plain text Telnet over TCP and UDP
-  * [`maintenance`](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance) - Automated system maintenance and program health report
+  * [`dnsd`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server) - DNS server for ad-free and safer browsing experience
+  * [`httpd`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server) - Web server secured by TLS certificate
+  * [`insecurehttpd`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server) - Web server without TLS encryption
+  * [`serialport`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator) - Serial port communicator
+  * [`simpleipsvcd`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-simple-IP-services) - Simple IP services
+  * [`smtpd`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-mail-server) - Mail server
+  * [`snmpd`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-SNMP-server) - Network management (program statistics) server
+  * [`telegram`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telegram-chat-bot) - Telegram messenger chat bot
+  * [`plainsocket`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server) - Access to toolbox features via plain text Telnet over TCP and UDP
+  * [`maintenance`](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance) - Automated system maintenance and program health report
 - There is not any individual ON-OFF switch for toolbox features. They become accessible via daemons once configured.
 
 ## Deploy on cloud

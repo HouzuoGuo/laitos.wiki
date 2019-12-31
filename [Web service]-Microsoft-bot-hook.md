@@ -1,7 +1,7 @@
 # Web service: Microsoft bot hook
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the web service is triggered
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the web service is triggered
 by Microsoft bot framework to offer access to all toolbox features via chat (such as Skype).
 
 ## Preparation
@@ -62,7 +62,7 @@ Here is an example:
 </pre>
 
 ## Run
-The service is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The service is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 Visit [My bots](https://dev.botframework.com/bots), and then click bot name to enter "Connect to channels" page. From

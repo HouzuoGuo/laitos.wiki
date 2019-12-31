@@ -1,7 +1,7 @@
 # Web service: remote browser (PhantomJS)
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the service renders websites
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service renders websites
 on laitos server and let you interact with it via mouse and keyboard input. It may be used for:
 - Browsing websites internal to laitos host.
 - Enable outdated computers (e.g. Windows 95 + Mosaic browser) to enjoy rich experience of modern web.
@@ -86,7 +86,7 @@ Here is an example:
 </pre>
 
 ## Run
-The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 In a web browser, navigate to `BrowserPhantomJSEndpoint` of laitos web server.
@@ -116,6 +116,6 @@ While using the browser, you must regularly click "Redraw" button to view the la
   * bzip2, expat, zlib, fontconfig.
   * Various fonts.
 
-  You may install the software dependencies manually, or reply on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance)
+  You may install the software dependencies manually, or reply on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
 to automatically install the dependencies.
 - There is a latest copy of PhantomJS software in [laitos source tree](https://github.com/HouzuoGuo/laitos/blob/master/extra/linux/phantomjs-2.1.1-x86_64).

@@ -1,7 +1,7 @@
 # Web service: recurring commands
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the service hosts channels
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service hosts channels
 of pre-configured toolbox commands that are run at regular interval, and let user retrieve the command results in JSON
 array from each channel.
 
@@ -85,7 +85,7 @@ Here is an example setup:
 </pre>
 
 ## Run
-The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 Pre-configured commands (if any) will begin to run automatically as soon as laitos starts up. To retrieve command

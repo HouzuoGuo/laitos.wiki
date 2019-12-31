@@ -18,47 +18,47 @@ laitos components go into three categories:
     <tr>
         <td>DNS server</td>
         <td>DNS server offers a safer and cleaner web experience by blocking advertising and malware domains.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-DNS-server" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Mail server</td>
         <td>Mail server forwards incoming emails to your personal email address.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-mail-server" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-mail-server" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Web server</td>
         <td>Web server hosts a static personal website made of text and media files, along with rich web services (see below).</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>System maintenance</td>
         <td>Periodic maintenance patches the system for security updates, and checks for environment and program health.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Telnet server</td>
         <td>Telnet server provides unencrypted access to all toolbox features via basic tools such HyperTerminal.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telnet-server" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Serial port communicator</td>
         <td>Serial port communicator provides access to all toolbox features to serial port devices.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-serial-port-communicator" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>SNMP server</td>
         <td>SNMP server offers program statistics over industrial-standard network monitoring protocol.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-SNMP-server" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-SNMP-server" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Simple IP services server</td>
         <td>Simple IP services were used in the nostalgic era of computing.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-simple-IP-services" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-simple-IP-services" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Telegram messenger chat-bot</td>
         <td>Telegram chatbot provides access to all toolbox features via secure infrastructure provided by Telegram Messenger.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telegram-chat-bot" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telegram-chat-bot" target="_blank">Link</a></td>
     </tr>
 </table>
 

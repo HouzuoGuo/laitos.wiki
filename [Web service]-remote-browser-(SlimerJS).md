@@ -1,7 +1,7 @@
 # Web service: remote browser (SlimerJS)
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the service renders websites
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service renders websites
 on laitos server and let you interact with it via mouse and keyboard input. It may be used for:
 - Browsing websites internal to laitos host.
 - Enable outdated computers (e.g. Windows 95 + Mosaic browser) to enjoy rich experience of modern web.
@@ -80,7 +80,7 @@ Here is an example:
 </pre>
 
 ## Run
-The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 In a web browser, navigate to `BrowserSlimerJSEndpoint` of laitos web server.
@@ -107,7 +107,7 @@ While using the browser, you must regularly click "Redraw" button to view the la
 - The instance port number from configuration is only for internal localhost use. They do not have to be open on your
   network firewall.
 - If laitos host is running Linux, then it will need Docker container runtime and tools to launch SlimerJS. You may
-  install Docker daemon and client manually, or reply on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance)
+  install Docker daemon and client manually, or reply on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
   to automatically make preparations for Docker.
 - If laitos host is Windows, then it will need [supplement programs](https://github.com/HouzuoGuo/laitos-windows-supplements)
   instead of Docker daemon. Download and place the supplements into `laitos-windows-supplements` directory underneath

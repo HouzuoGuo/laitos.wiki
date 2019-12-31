@@ -21,7 +21,7 @@ After signing up for DNS hosting service, they will give you a set of NS address
 you need to let Domain Registrar know by giving the NS addresses to each domain name's configuration; it takes up to 24
 hours for this change to propagate through the Internet.
 
-The [laitos DNS server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-DNS-server) is a DNS relay, it is _not_ a DNS
+The [laitos DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server) is a DNS relay, it is _not_ a DNS
 hosting service.
 
 ## Configuration

@@ -54,5 +54,5 @@ Upon running this command, the feeds are downloaded from all sources at once, so
 to oldest, and then the `skip` and `count` parameters are taken into account.
 
 If some of the sources failed to respond, the command response will still collect feeds from working sources. The
-[system maintenance](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance) daemon helps to check validity
+[system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance) daemon helps to check validity
 of the source URLs.

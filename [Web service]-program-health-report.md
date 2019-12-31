@@ -1,7 +1,7 @@
 # Web service: program health report
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the text report is generated
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the text report is generated
 on-demand to show:
 - System status:
   * Clock time, uptime.
@@ -33,7 +33,7 @@ Here is an example setup:
 </pre>
 
 ## Run
-The report is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The report is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 In a web browser, navigate to `InformationEndpoint` of laitos web server, and inspect the produced health report.

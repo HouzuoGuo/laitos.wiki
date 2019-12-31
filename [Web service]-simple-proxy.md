@@ -1,7 +1,7 @@
 # Web service: simple proxy
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the simple web proxy offers
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the simple web proxy offers
 visitor access to websites internal to laitos host.
 
 The proxy is not designed to provide anonymity.
@@ -28,7 +28,7 @@ Here is an example:
 </pre>
 
 ## Run
-The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 In a web browser, navigate to `WebProxyEndpoint` of laitos web server. At end of the URL, append an HTTP parameter `u`

@@ -1,7 +1,7 @@
 # Web service: GitLab browser
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the GitLab browser enables
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the GitLab browser enables
 you to browse and download files from git repositories hosted on GitLab.com.
 
 ## Preparation
@@ -74,7 +74,7 @@ Here is an example setup:
 </pre>
 
 ## Run
-GitLab browser is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+GitLab browser is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 In a web browser, navigate to `GitlabBrowserEndpoint` of laitos web server.

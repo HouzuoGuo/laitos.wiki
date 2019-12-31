@@ -122,5 +122,5 @@ the last code is for 30 seconds into future. Use the middle code to sign-in to y
 - The OpenSSL command supplied with Cygwin appears to work, but in fact it cannot encrypt file properly. Therefore do
   not use the OpenSSL command from Cygwin.
 - Correct generation of 2FA codes relies heavily on having a correct system clock. Make sure that your laitos server
-  system has correct date and time. Consider running the [maintenance daemon](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance)
+  system has correct date and time. Consider running the [maintenance daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
   that will automatically correct your system clock.

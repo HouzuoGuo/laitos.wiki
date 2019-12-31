@@ -1,7 +1,7 @@
 # Web service: Twilio telephone/SMS hook
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the web service is triggered
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the web service is triggered
 by incoming calls and SMS from Twilio platform, and offers caller/sender access to all toolbox features.
 
 That means: using telephone, SMS, and satellite terminals, you will be able to access personal Emails, Twitter, and much
@@ -50,7 +50,7 @@ Here is an example:
 </pre>
 
 ## Run
-The service is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The service is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 1. Visit [phone numbers management](https://www.twilio.com/console/phone-numbers/incoming) and click on the freshly

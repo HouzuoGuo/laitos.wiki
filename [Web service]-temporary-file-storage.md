@@ -1,7 +1,7 @@
 # Web service: temporary file storage
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server), the service enables users
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service enables users
 to upload files (up to 64MB each) for unlimited retrieval within 24 hours.
 
 Uploaded files are temporary in nature, they are automatically deleted after 24 hours.
@@ -29,7 +29,7 @@ Here is an example setup:
 </pre>
 
 ## Run
-The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server#run).
+The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
 1. In a web browser, navigate to `FileUploadEndpoint` of laitos web server.

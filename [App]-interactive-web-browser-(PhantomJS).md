@@ -112,6 +112,6 @@ For example, to conduct a Google search:
   * bzip2, expat, zlib, fontconfig.
   * Various fonts.
 
-  You may install the software dependencies manually, or reply on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-system-maintenance)
+  You may install the software dependencies manually, or reply on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
 to automatically install the dependencies.
 - There is a latest copy of PhantomJS software in [laitos source tree](https://github.com/HouzuoGuo/laitos/blob/master/extra/linux/phantomjs-2.1.1-x86_64).

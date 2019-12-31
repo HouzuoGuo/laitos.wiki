@@ -2,11 +2,11 @@
 
 ## Introduction
 The following daemon components have an embedded command processor to let users use toolbox features:
-- [DNS server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-DNS-server)
-- [Mail server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-mail-server)
-- [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-serial-port-communicator)
-- [Telnet server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telnet-server)
-- [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-telegram-chat-bot)
+- [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
+- [Mail server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-mail-server)
+- [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator)
+- [Telnet server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server)
+- [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telegram-chat-bot)
 - Web service [invoke toolbox features in a form](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-toolbox-features-form)
 - Web service [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook)
 - Web service [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Microsoft-bot-hook)
@@ -115,7 +115,7 @@ To enable Email notification, please also follow [outgoing mail configuration](h
 to construct configuration for sending Email responses.
 
 ## Configuration example
-Here is an example configuration for [web server](https://github.com/HouzuoGuo/laitos/wiki/Daemon:-web-server),
+Here is an example configuration for [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server),
 used by both [HTML toolbox form](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-toolbox-features-form)
 and [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook):
 
