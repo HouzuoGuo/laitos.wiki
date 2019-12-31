@@ -5,14 +5,14 @@ __Table of Contents__
 
 Daemon Components
 * [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
-* [Mail server](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-mail-server)
-* [Web server](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-web-server)
-* [System maintenance](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-system-maintenance)
-* [Telnet server](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-telnet-server)
-* [SNMP server](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-SNMP-server)
-* [Simple IP services server](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-simple-IP-services)
-* [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-telegram-chat-bot)
-* [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki%5BDaemon%5D-serial-port-communicator)
+* [Mail server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-mail-server)
+* [Web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server)
+* [System maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
+* [Telnet server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server)
+* [SNMP server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-SNMP-server)
+* [Simple IP services server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-simple-IP-services)
+* [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telegram-chat-bot)
+* [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator)
 
 Web Service Components
 * [Program health report](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-program-health-report)
