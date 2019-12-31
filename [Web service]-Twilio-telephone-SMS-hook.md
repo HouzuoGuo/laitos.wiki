@@ -14,7 +14,7 @@ more!
    Make sure the number can make calls and SMS - not all numbers come with these capabilities! A number costs between
    2-10 USD/month to own, and each call/SMS costs extra.
 
-If you have or plan to use [toolbox feature for making calls and SMS](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-making-calls-and-send-SMS),
+If you have or plan to use [toolbox feature for making calls and SMS](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-making-calls-and-send-SMS),
 feel free to share the Twilio account and phone number with the toolbox feature as well.
 
 ## Configuration

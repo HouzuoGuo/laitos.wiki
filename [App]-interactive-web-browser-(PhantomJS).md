@@ -8,7 +8,7 @@ carried out entirely via plain text commands. The command response will offer cl
 site looks while navigating around. Only one website can be browsed at a time.
 
 Be ware that PhantomJS is an old software that may not render some modern web sites. Consider using the remote browser
-based on [SlimerJS](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-interactive-web-browser-(SlimerJS)), which
+based on [SlimerJS](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(SlimerJS)), which
 is better in many ways.
 
 ## Configuration

@@ -7,9 +7,9 @@ The following daemon components have an embedded command processor to let users 
 - [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator)
 - [Telnet server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server)
 - [Telegram chat-bot](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telegram-chat-bot)
-- Web service [invoke toolbox features in a form](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-toolbox-features-form)
-- Web service [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook)
-- Web service [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Microsoft-bot-hook)
+- Web service [invoke toolbox features in a form](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-toolbox-features-form)
+- Web service [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook)
+- Web service [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Microsoft-bot-hook)
 
 To use toolbox feature via a daemon, the following events take place:
 1. Input a command. For example, HTML form submission collected via web server, and mail content including a command
@@ -116,8 +116,8 @@ to construct configuration for sending Email responses.
 
 ## Configuration example
 Here is an example configuration for [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server),
-used by both [HTML toolbox form](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-toolbox-features-form)
-and [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook):
+used by both [HTML toolbox form](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-toolbox-features-form)
+and [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook):
 
 <pre>
 {
@@ -170,21 +170,21 @@ Where:
 
 The following prefixes are accepted, see individual feature manual for their usage:
 
-- `.2` - [Two factor authentication code generator](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-two-factor-authentication-code-generator)
-- `.a` - [Find text in AES-encrypted files](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-find-text-in-AES-encrypted-files)
-- `.c` - [Contact information of public institutions](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-public-institution-contacts)
-- `.bp` - [Interactive web browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-interactive-web-browser-(PhantomJS))
-- `.bs` - [Interactive web browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-interactive-web-browser-(SlimerJS))
-- `.e` - [Inspect system and program environment](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-inspect-and-control-server-environment)
-- `.g` - [Text search](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-text-search)
-- `.i` - [Read Emails](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-reading-Emails)
-- `.j` - [Wild joke](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-wild-joke)
-- `.m` - [Send Emails](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-sending-Emails)
-- `.p` - [Call friends and send texts](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-make-calls-and-send-SMS)
-- `.r` - [RSS reader](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-RSS-reader)
-- `.s` - [Run system commands](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-run-system-commands)
-- `.t` - [Read and post tweets](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-Twitter)
-- `.w` - [WolframAlpha](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-WolframAlpha)
+- `.2` - [Two factor authentication code generator](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-two-factor-authentication-code-generator)
+- `.a` - [Find text in AES-encrypted files](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-find-text-in-AES-encrypted-files)
+- `.c` - [Contact information of public institutions](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-public-institution-contacts)
+- `.bp` - [Interactive web browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(PhantomJS))
+- `.bs` - [Interactive web browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(SlimerJS))
+- `.e` - [Inspect system and program environment](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-inspect-and-control-server-environment)
+- `.g` - [Text search](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-text-search)
+- `.i` - [Read Emails](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-reading-Emails)
+- `.j` - [Wild joke](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-wild-joke)
+- `.m` - [Send Emails](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-sending-Emails)
+- `.p` - [Call friends and send texts](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-make-calls-and-send-SMS)
+- `.r` - [RSS reader](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-RSS-reader)
+- `.s` - [Run system commands](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-run-system-commands)
+- `.t` - [Read and post tweets](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)
+- `.w` - [WolframAlpha](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-WolframAlpha)
 
 ### The special "PLT" command
 "PLT" is a special command prepended to an ordinary command, in order to seek to position among result output,
@@ -230,13 +230,13 @@ Regarding password PIN:
 - Every daemon that has a command processor also has a rate limit mechanism (e.g. `PerIPLimit` configuration),
   avoid setting rate limit too high or password may be prone to brute-force attack.
 - Incorrect password entry does not result in an Email notification, however,
-  the attempts are logged in warnings and can be inspected via [environment inspection](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-inspect-and-control-server-environment)
-  or [program health report](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-program-health-report).
+  the attempts are logged in warnings and can be inspected via [environment inspection](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-inspect-and-control-server-environment)
+  or [program health report](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-program-health-report).
 
 Regarding toolbox usage via SMS/telephone:
 - Telephone and mobile networks are prone to attacks, they can eavesdrop your password PIN and toolbox feature
   conversations easily. Use them only as a last resort.
-- The [Twilio SMS/telephone hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook)
+- The [Twilio SMS/telephone hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook)
   runs in the web server daemon, therefore the corresponding command processor configuration is in JSON key `HTTPFilters`.
   Check out the feature's manual for techniques of command entry via telephone number pad.
 - To avoid a high SMS bill, consider turning on all `LintText` flags to compact SMS replies,

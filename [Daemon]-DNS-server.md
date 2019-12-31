@@ -246,7 +246,7 @@ The DNS changes made above will take couple of hours to propagate through the In
 
 ### Execute toolbox command
 After DNS changes have been propagated, compose a toolbox command as usual, except that numbers and symbols input must
-be substituted by [DTMF input sequence table](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook#usage).
+be substituted by [DTMF input sequence table](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook#usage).
 Prepend the substituted command input with an underscore `_` as prefix, and append the first domain name as suffix.
 
 For example, to input a toolbox command that prints "123" `verysecretpassword.s echo 123`:

@@ -5,7 +5,7 @@ The web server hosts a static personal website that consists of:
 - A home page in an HTML file.
 - Media files and other assets in directories.
 
-laitos offers a full range of specialised web services and such as [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-Twilio-telephone-SMS-hook)
+laitos offers a full range of specialised web services and such as [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook)
 hosted by the same web server. Explore them in [Components - rich web services](https://github.com/HouzuoGuo/laitos/wiki/Component-list#rich-web-services).
 
 ## Configuration

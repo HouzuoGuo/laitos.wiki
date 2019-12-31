@@ -52,5 +52,5 @@ Make sure to choose a very secure URL for the endpoint, it is the only way to se
 
 The web proxy does not provide anonymity at all, and will often fail to render rich/sophisticated websites.
 
-Another laitos web service called [browser-in-browser](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-browser-in-browser)
+Another laitos web service called [browser-in-browser](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-browser-in-browser)
 provides much better website rendering.

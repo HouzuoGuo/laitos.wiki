@@ -179,11 +179,11 @@ specified in configuration. Manual action is not required.
 System maintenance does not have to run too often. Let it run daily is usually good enough.
 
 The additional softwares installed and updated during maintenance are:
-- Dependencies of PhantomJS used by [remote browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-remote-browser-(PhantomJS))
-  and [text-based interactive web browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-interactive-web-browser-(PhantomJS)).
+- Dependencies of PhantomJS used by [remote browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(PhantomJS))
+  and [text-based interactive web browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(PhantomJS)).
   They may not function properly until system maintenance has run for the first time.
-- Docker container runtime and tools used by [remote browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/Web-service:-remote-browser-(SlimerJS))
-  and [text-based interactive web browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/Toolbox-feature:-interactive-web-browser-(SlimerJS)).
+- Docker container runtime and tools used by [remote browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(SlimerJS))
+  and [text-based interactive web browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(SlimerJS)).
   They may not function properly until system maintenance has run for the first time.
 - Clock synchronisation tools.
 - Zip file manipulation tools.
