@@ -5,11 +5,11 @@ Via any of enabled laitos daemons, grab a quick laugh from the Internet. The jok
 - [Generic joke](https://08ad1pao69.execute-api.us-east-1.amazonaws.com/dev/random_joke)
 
 ## Configuration
-This app does not use configuration.
+This app is always available for use and does not require configuration.
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app - the app does not need parameters:
 
     .j
 
-The joke text will be replied in its response.
+A joke will be fetched from a list of built-in Internet sources and appear in the command response.

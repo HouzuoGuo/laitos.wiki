@@ -2,10 +2,10 @@
 
 ## Introduction
 Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the web service is triggered
-by incoming calls and SMS from Twilio platform, and offers caller/sender access to all toolbox features.
+by incoming calls and SMS from Twilio platform, and let caller/sender invoke app commands.
 
-That means: using telephone, SMS, and satellite terminals, you will be able to access personal Emails, Twitter, and much
-more!
+Which means - your personal Emails, twitter, and many other Internet features become accessible over telephone, SMS text, and
+even satellite terminals!
 
 ## Preparation
 1. Sign up for an account at [twilio.com](https://www.twilio.com) - an API platform that connects computer programs with
@@ -14,8 +14,8 @@ more!
    Make sure the number can make calls and SMS - not all numbers come with these capabilities! A number costs between
    2-10 USD/month to own, and each call/SMS costs extra.
 
-If you have or plan to use [toolbox feature for making calls and SMS](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-making-calls-and-send-SMS),
-feel free to share the Twilio account and phone number with the toolbox feature as well.
+If you have or plan to configure the app that makes [outgoing calls and SMS](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-making-calls-and-send-SMS),
+feel free to use identical Twilio account and phone number configuration in this web service.
 
 ## Configuration
 Follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration for
@@ -46,6 +46,33 @@ Here is an example:
     },
 
     ...
+
+    "HTTPFilters": {
+        "PINAndShortcuts": {
+            "PIN": "verysecretpassword",
+            "Shortcuts": {
+                "watsup": ".eruntime",
+                "EmergencyStop": ".estop",
+                "EmergencyLock": ".elock"
+            }
+        },
+        "TranslateSequences": {
+            "Sequences": [
+                ["#/", "|"]
+            ]
+        },
+        "LintText": {
+            "CompressSpaces": true,
+            "CompressToSingleLine": true,
+            "KeepVisible7BitCharOnly": true,
+            "MaxLength": 160,
+            "TrimSpaces": true
+        },
+        "NotifyViaEmail": {
+            "Recipients": ["me@example.com"]
+        }
+    },
+    ...
 }
 </pre>
 
@@ -70,11 +97,11 @@ The service is hosted by web server, therefore remember to [run web server](http
 
    For an example, the laitos server address may be `https://my-laitos-server.com/very-secret-twilio-sms-service`
 
-Then, in an SMS, enter password PIN and toolbox command and send the text to your Twilio phone number. Wait several
+Then, in an SMS, enter password PIN and app command and send the text to your Twilio phone number. Wait several
 seconds and the command result will arrive in an SMS reply.
 
-In order to enter toolbox command via telephone call, use the number pad to dial password PIN and toolbox command, then
-wait for spoken response. The number pad input works in this way:
+In order to enter app command via telephone call, use the number pad to dial password PIN and app command, completed with a
+pound '#' sign, then wait for command execution and then a spoken response. The number pad input works in this way:
 - The number pad is able to enter nearly all Latin letters, common symbols, and numbers.
 - A character is entered via either a single digit or a sequence of digits.
 - Asterisk toggles between upper case and lower case letters. By default letters are in lower case.
@@ -83,7 +110,7 @@ wait for spoken response. The number pad input works in this way:
   continue the number sequence (e.g. sequence "3334" generates an "f" letter and then awaits more input after "4").
 - Symbols and numbers always require explicit termination of their sequence by a digit 0.
 
-And here are the digit sequences for entering letters, symbols, and numbers:
+Here are the digit sequences for entering letters, symbols, and numbers:
 <pre>
 111 - !  112 - @  113 - #  114 - $  115 - %  116 - ^  117 - &  118 - *  119 - (  121 - `
 122 - ~  123 - )  124 - -  125 - _  126 - =  127 - +  128 - [  129 - {  131 - ]  132 - }
@@ -103,8 +130,8 @@ input. This technique is very useful for copying sophisticated command output su
 commands.
 
 ## Tips
-Warning! Telephone and mobile networks are prone to attacks, they can eavesdrop your password PIN and toolbox
-feature conversations easily. Use them only as a last resort.
+Telephone and mobile networks are prone to eavesdropping attacks that can reveal your password PIN and app command responses
+to potential attackers. Use telephone/SMS only as the last resort.
 
 Regarding laitos configuration:
 - Make sure to choose a very secure URL for both call and SMS endpoints, it is the only way to secure this web service!
@@ -121,4 +148,4 @@ Regarding Twilio configuration:
 - If you run identical laitos configuration on more than one servers for fail-over, then you may enter the secondary
   server's web hook address under Twilio configuration's "Primary Handler Fails" input. Twilio will then automatically
   uses the secondary server if primary server fails.
-- It is OK to have more than one Twilio phone numbers configured to use the same laitos server.
+- It is OK to bind more than one Twilio phone numbers to the same laitos server that offers this web service.

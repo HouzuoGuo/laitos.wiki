@@ -1,7 +1,5 @@
-# Toolbox feature: sending emails
-
 ## Introduction
-Via any of enabled laitos daemons, you may send Emails to friends and anyone online.
+Send outgoing Emails to friends, or send an SOS email to world-wide search and rescue institutions.
 
 ## Configuration
 Complete all of the following:
@@ -32,7 +30,7 @@ Here is an example:
         ...
 
         "SendMail": {
-            "SOSPersonalInfo": "This is Howard born of 1900-01-01 and lives in Greenland."
+            "SOSPersonalInfo": "This is Howard, usually resides in Greenland."
         },
 
         ...
@@ -43,7 +41,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to send an email:
+Use any capable laitos daemon to invoke the app:
 
     .m recipient@example.net "this is email subject" this is email body
 
@@ -58,12 +56,12 @@ guarantee that SOS emails will be successfully delivered to any search-and-rescu
 held responsible for monetary and legal consequences associated with the SOS emails delivered under genuine danger or
 accidental trigger.
 
-Use any capable laitos daemon to send an SOS email, note the special recipient `sos@sos`:
+Invoke the app using the special recipient `sos@sos`:
 
-    .m sos@sos "this is my subject" this is my email body
+    .m sos@sos "this is email subject" this is email body
 
-laitos will then reply to the command `Sending SOS`, and SOS emails will be sent in background to all of the following
-search-and-rescue institutions worldwide:
+laitos will then reply `Sending SOS`, and SOS emails will be sent in background to all of the following search-and-rescue
+institutions worldwide:
 - Australia MSAR/ASAR
 - Canada JRCC
 - Greece JRCC

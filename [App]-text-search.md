@@ -1,6 +1,5 @@
 ## Introduction
-Via any of enabled laitos daemons, you may look for search terms among plain text files, such as telephone book or
-dictionary.
+Find text in plain text files, such as a telephone book or dictionary.
 
 ## Configuration
 Under JSON object `Features`, construct a JSON object called `TextSearch` that has an inner object called
@@ -30,7 +29,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .g shortcut-word search-text
 
@@ -38,4 +37,4 @@ Where:
 - `shortcut-word` is a single word (may contain hyphen) corresponding to an plain text file in configuration.
 - `search-text` is case insensitive text to be found among text.
 
-The command response will be the lines of text among which `search-text` is found.
+The command response will be the plain text lines from which `search-text` appears.

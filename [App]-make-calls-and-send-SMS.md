@@ -1,5 +1,5 @@
 ## Introduction
-Via any of enabled laitos daemons, you may leave a voice message to friends and send them SMS.
+Dial a friend's phone number, speak a text message, and send then SMS texts.
 
 ## Preparation
 1. Sign up for an account at [twilio.com](https://www.twilio.com) - an API platform that connects computer programs with
@@ -54,7 +54,7 @@ Here is an example:
          "Twilio": {
               "AccountSID": "AC00000000111112222222222333333",
               "AuthToken": "689781347878abcdefg895897892342",
-              "PhoneNumber": "+4915123456789"
+              "PhoneNumber": "+35815123456789"
             },
 
         ...
@@ -65,7 +65,8 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
+
 - Leave a voice message: `.pc +123456789 this is the voice message content`. Make sure the destination number comes with
   country code and there is no extra space or symbol among the numbers. The message will be spoken and repeated twice.
 - Send an SMS: `.pt +123456789 this is the text message content`. Make sure the destination number comes with country

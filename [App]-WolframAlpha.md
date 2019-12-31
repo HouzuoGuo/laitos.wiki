@@ -1,6 +1,5 @@
 ## Introduction
-Via any of enabled laitos daemons, you may ask about weather and all sorts of questions on WolframAlpha - the
-computational knowledge engine.
+Ask about weather, math, physics, and all sorts of questions on WolframAlpha - the computational knowledge engine.
 
 ## Preparation
 Create your very own WolframAlpha application:
@@ -45,7 +44,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .w this is a question for wolfram alpha to solve
 

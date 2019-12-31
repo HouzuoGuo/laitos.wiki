@@ -30,7 +30,7 @@ Construct the following properties under JSON key `HTTPHandlers`:
         An arbitrary number above 20000 and below 65535.
         <br/>
         It must not clash with port numbers from other components, such as the PhantomJS based remote browser, and the
-        toolbox "interactive web browser" feature.
+        "interactive web browser" app.
     </td>
     <td>(This is a mandatory property without a default value)
 </tr>

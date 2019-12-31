@@ -131,12 +131,12 @@ Regarding configuration:
   UDP very well.
 - By specifying forwarders explicitly, the default forwarders will no longer be used.
 
-## Use DNS server to run toolbox commands
-Beside offering an ad-free and safe web experience, the DNS server also runs toolbox commands via `TXT` queries, this
+## Invoke app commands via DNS queries
+Beside offering an ad-free and safe web experience, the DNS server can also invoke app commands via `TXT` queries, this
 enables Internet usage in an environment where DNS usage is unrestricted but Internet access is not available.
 
 ### Configuration
-To enable toolbox command execution, follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
+To enable app command execution, follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
 to construct configuration for JSON key `DNSFilters`, for example:
 
 <pre>
@@ -179,7 +179,8 @@ to construct configuration for JSON key `DNSFilters`, for example:
 ### Prepare domain names
 Next, designate two domain names (sub-domains do not help) under your control to participate in the next stage of
 setup:
-1. The first domain name will offer toolbox command execution capability, but will not be able to host anything else.
+1. The first domain name is a throw-away domain name, it will offer app command execution capability, but will not
+   be able to host other services such as web server and mail server.
    As an example: `my-throw-away-domain-example.net`
 2. The second domain will provide name server resolution for the first domain name and can host web and mail services as
    usual. As an example: `my-home-domain-example.net`
@@ -244,12 +245,12 @@ its name servers to the following:
 
 The DNS changes made above will take couple of hours to propagate through the Internet.
 
-### Execute toolbox command
-After DNS changes have been propagated, compose a toolbox command as usual, except that numbers and symbols input must
-be substituted by [DTMF input sequence table](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook#usage).
+### Invoke app command
+After DNS changes have been propagated, compose an app command, except that numbers and symbols input must be substituted
+by [DTMF input sequence table](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook#usage).
 Prepend the substituted command input with an underscore `_` as prefix, and append the first domain name as suffix.
 
-For example, to input a toolbox command that prints "123" `verysecretpassword.s echo 123`:
+For example, to compose an app command that prints "123" `verysecretpassword.s echo 123`:
 1. Find the DTMF input corresponding to full-stop (DTMF 142), space (DTMF 0), and digits (DTMF 11, 12, 13). Keep in mind
    that according to DTMF input rules, extra DTMF input `0` needs to be used to mark each instance of DTMF sub-phrase.
 2. Substitute all of the symbols, spaces, and digits with DTMF input sequence: `veryverysecretpassword1420s0echo0110120130`.
@@ -277,13 +278,12 @@ command on Linux:
     ;; WHEN: Mon Feb 25 18:41:51 UTC 2019
     ;; MSG SIZE  rcvd: 167
 
-The toolbox command execution result can be read from the `ANSWER SECTION`. 
+The app command response can be read from `ANSWER SECTION`.
 
 Keep in mind that:
-- DNS queries are not encrypted, your toolbox command input (including password) and command output will be exposed to
-  the public Internet. Only use this toolbox command access as a last resort when all other encrypted channels are
-  unreachable.
-- There is a hard limit of 255 characters in the laitos DNS response, enable all text linting options in `LintText`
-  configuration to make command output more readable.
+- DNS queries are not encrypted, your app command input (including password) and command output will be exposed to
+  the public Internet. Only use DNS for app command invocation as a last resort when all other encrypted channels are
+  unavailable.
+- The app command response from DNS query result has a maximum length of 255 characters.
 - Respect and comply with the terms and policies imposed by your Internet service provider in regards to usage of DNS
   queries.

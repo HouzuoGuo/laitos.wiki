@@ -1,7 +1,7 @@
 # Daemon: telnet server
 
 ## Introduction
-The plain text telnet server provide access to toolbox features via very basic client programs, such as `telnet`, `netcat`,
+The plain text telnet server provide access to app commands via very basic client programs, such as `telnet`, `netcat`,
 and `HyperTerminal`.
 
 The sockets are served via both TCP and UDP ports in plain text.
@@ -97,7 +97,7 @@ to connect to plain text daemon:
 
     nc <laitos-server-IP> <TCPPort>
 
-And issue a toolbox command (the example asks how long the computer has been running):
+And type an app command (the example uses a system shell command to retrieve system uptime):
 
     VerySecretPassword .s uptime
     11:09am  up   2:58,  3 users,  load average: 0.23, 0.29, 0.27 (the response)
@@ -106,11 +106,10 @@ The UDP socket functions in similar way (the `-u` switch tells `netcat` to make 
 
     nc -u <laitos-server-IP> <UDPPort>
 
-And issue toolbox command just like the TCP example.
+And type app commands similar to the TCP example.
 
 ## Tips
-- The plain text daemon ensures that toolbox features remain accessible via basic tools and unencrypted communication,
-  in the unlikely event of losing access to all other daemons. The unencrypted nature of communication opens up possibility
-  of eavesdropping, therefore you should use the plain socket daemon only as a last resort.
-- UDP is less reliable protocol and can only carry a small amount of data. Be aware that some home/work networks
-  deliberately block UDP traffic.
+- The plain text daemon helps to invoke app commands in the unlikely event of losing access to all other daemons.
+  The primitive nature of the protocol opens up possibility of eavesdropping, therefore, only use the plain socket
+  daemon as the last resort.
+- UDP can only carry a small amount of data (app command response) and it is not as reliable as TCP.

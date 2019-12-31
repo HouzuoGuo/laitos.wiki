@@ -104,7 +104,7 @@ Here is a minimal setup example that enables TLS as well:
 }
 </pre>
 
-## Toolbox command processor
+## App command processor
 In order for mail server to invoke app commands from mail content, complete all of the following:
 
 1. Follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration for

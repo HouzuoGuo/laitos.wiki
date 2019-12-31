@@ -1,7 +1,5 @@
-# Toolbox feature: interactive web browser (SlimerJS)
-
 ## Introduction
-Via any of enabled laitos daemons, you may browse the Internet via text-based commands.
+Browse the Internet via text-based commands.
 
 The website to browse is rendered with full CSS and Javascript support on laitos server. Interaction with the website is
 carried out entirely via plain text commands. The command response will offer clue (in plain text) as to how the web
@@ -63,7 +61,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run these commands.
+Use any capable laitos daemon to invoke the app:
 
 To visit a website:
 - Go to a new URL via `.bg example.com`

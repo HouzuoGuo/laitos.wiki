@@ -200,7 +200,7 @@ Where:
 - `<MAX LENGTH>` is the number of characters to respond. It overrides `MaxLength` of `LintText`.
 - `<TIMEOUT SECONDS>` is the maximum number of seconds for the app to run. It overrides the usual timeout limit configured in daemons.
 
-Take an example - command `MY_TOOLBOX_PIN .il work-mail 0 10`(list 10 Email subjects) is issued to Telegram bot that
+Take an example - command `mypassword .il work-mail 0 10`(list 10 Email subjects) is issued to Telegram bot that
 gives it 30 seconds to run and restricts output to 76 characters, resulting in the following response:
 
     1 me@example.com Project roadmap
@@ -211,7 +211,7 @@ Due to combination of `MaxLength` restriction and possible timeout condition, we
 Let us try PLT to retrieve the full output - skip the 2 Emails we have already seen, override `MaxLength` to 10000 and
 timeout to 60 seconds:
 
-    .plt 75 10000 60 MY_TOOLBOX_PIN .il work-mail 0 10
+    .plt 75 10000 60 mypassword .il work-mail 0 10
 
 And we will get the desirable result:
 

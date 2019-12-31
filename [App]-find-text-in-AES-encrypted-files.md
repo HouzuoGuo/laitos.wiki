@@ -1,8 +1,5 @@
-# Toolbox feature: find text in AES encrypted files
-
 ## Introduction
-Via any of enabled laitos daemons, you may look for search terms among AES encrypted files, such as contact list or
-password book.
+Find text in AES-encrypted text files, such as contact list or password book.
 
 ## Preparation
 Prepare AES-encrypted files for laitos:
@@ -20,15 +17,15 @@ Prepare AES-encrypted files for laitos:
         salt=52F078F92F6B5745
         key=EE26A871D2478C5115091B142E09639F8F001163D89EE6DF21A19C5322236368
         iv =9355455468BA2C19961B89F6874ADECC
-4. There is now an important decision to make. The toolbox feature configuration stores part of the key prefix, and when
-   you use the feature you will have to supply rest of the key. In the example, if configuration has the key prefix
+4. There is now an important decision to make. The app configuration stores part of the key prefix, and when
+   you use the app you will have to supply rest of the key. In the example, if configuration has the key prefix
    `EE26A871D2478C5115091B142E09639F8F001163D89EE6DF21A19C5322`, then you will have to enter the rest `236368` every
-   time you use this feature. Do not reveal too much of the key in feature configuration, the balance between
-   convenience VS security is your choice. Generally speaking, leaving 12 key characters to be supplied every time is
-   secure enough.
-5. Note down the entire IV value and key prefix of your desired length, they will now be used in feature configuration.
+   time you use this app. Do not reveal too much of the key in app configuration, the balance between
+   convenience VS security is your choice. Generally speaking, it is secure enough to leave 12 key characters to be entered
+   manually with each command invocation.
+5. Note down the entire IV value and key prefix of your desired length, they will now be used in app configuration.
 
-Repeat the procedure for as many files as you wish.s
+Repeat the procedure for as many files as you wish.
 
 ## Configuration
 Under JSON object `Features`, construct a JSON object called `AESDecrypt` that has an inner object called
@@ -94,7 +91,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run the following toolbox command:
+Use any capable laitos daemon to invoke the app:
 
     .a shortcut-word rest-of-the-key search-text
 

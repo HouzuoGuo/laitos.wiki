@@ -5,10 +5,10 @@ institutions.
 As of 2017-10-30, the app will only find built-in contact information of several search-and-rescue institutions.
 
 ## Configuration
-This app does not use configuration.
+This app is always available for use and does not require configuration.
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .c query-text
 

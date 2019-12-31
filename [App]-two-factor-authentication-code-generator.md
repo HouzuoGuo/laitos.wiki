@@ -1,6 +1,5 @@
 ## Introduction
-Via any of enabled laitos daemons, you may generate two 2FA code for Internet accounts such as Google, Microsoft,
-Facebook, etc.
+Generate TOTP (time-based) two-factor authentication codes for Internet accounts such as Google, Microsoft, Twitter.
 
 ## Preparation
 First, set up 2FA for your Internet account:
@@ -8,7 +7,7 @@ First, set up 2FA for your Internet account:
 2. When the the settings prompts you to scan a barcode, choose "I cannot scan barcode", then the settings should reveal
    a secret text. Note it down on a piece of paper.
 3. Use a 2FA code generator application such as [Authy](https://authy.com/features/) to add the secret text and complete
-   2FA setup.
+   Internet account preparation.
 
 Second, prepare account list file for laitos:
 1. Create a plain text file with 2FA secret text for any number of accounts, one account per line. For example:
@@ -37,8 +36,8 @@ Third, retrieve encryption parameters from encrypted secrets:
    you use the app you will have to supply rest of the key. In the example, if configuration has the key prefix
    `EE26A871D2478C51E5091B142E09639F8F001163D89EE6DF21A19C5322`, then you will have to enter the rest `236368` with the 
    command you entered for the app. Do not reveal too much of the key in app configuration, the balance between
-   convenience VS security is your choice. Generally speaking, leaving 12 key characters out of the configuration
-   is secure enough.
+   convenience VS security is your choice. Generally speaking, it is secure enough to leave 12 key characters to be entered
+   manually with each command invocation.
 3. Note down the entire IV value and key prefix of your desired length, they will now be used in the app configuration.
 
 ## Configuration
@@ -97,7 +96,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .2 rest-of-the-key account-search
 

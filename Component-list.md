@@ -37,12 +37,12 @@ laitos components go into three categories:
     </tr>
     <tr>
         <td>Telnet server</td>
-        <td>Telnet server provides unencrypted access to all toolbox features via basic tools such HyperTerminal.</td>
+        <td>Telnet server provides unencrypted access to all apps via basic tools such HyperTerminal.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Serial port communicator</td>
-        <td>Serial port communicator provides access to all toolbox features to serial port devices.</td>
+        <td>Serial port communicator provides access to all apps to serial port devices.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator" target="_blank">Link</a></td>
     </tr>
     <tr>
@@ -57,7 +57,7 @@ laitos components go into three categories:
     </tr>
     <tr>
         <td>Telegram messenger chat-bot</td>
-        <td>Telegram chatbot provides access to all toolbox features via secure infrastructure provided by Telegram Messenger.</td>
+        <td>Telegram chatbot provides access to all apps via secure infrastructure provided by Telegram Messenger.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telegram-chat-bot" target="_blank">Link</a></td>
     </tr>
 </table>
@@ -103,28 +103,28 @@ The following services are hosted by web server and enabled on your demand:
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(SlimerJS)" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>Toolbox command form</td>
-        <td>Run toolbox commands via a web form.</td>
+        <td>App command form</td>
+        <td>Run app commands via a web form.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-invoke-app-command" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Twilio telephone/SMS hook</td>
-        <td>Run toolbox commands on telephone, SMS, satellite terminals via Twilio platform (telephone and SMS programming).</td>
+        <td>Run app commands on telephone, SMS, satellite terminals via Twilio platform (telephone and SMS programming).</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Microsoft bot hook</td>
-        <td>Run toolbox commands on Skype and Cortana via Microsoft Bot Framework.</td>
+        <td>Run app commands on Skype and Cortana via Microsoft Bot Framework.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Microsoft-bot-hook" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Recurring commands</td>
-        <td>Run toolbox commands at regular interval, and retrieve their result.</td>
+        <td>Run app commands at regular interval, and retrieve their result.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-recurring-commands" target="_blank">Link</a></td>
     </tr>
 </table>
 
-## Toolbox features
+## Apps
 <table>
     <tr>
         <th>Name</th>
@@ -158,8 +158,8 @@ The following services are hosted by web server and enabled on your demand:
     </tr>
     <tr>
         <td>Web browser (SlimerJS)</td>
-            <td>Take control over a fully feature web browser (SlimerJS) via text commands.</td>
-            <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(SlimerJS)" target="_blank">Link</a></td>
+        <td>Take control over a fully feature web browser (SlimerJS) via text commands.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-interactive-web-browser-(SlimerJS)" target="_blank">Link</a></td>
         </tr>
     <tr>
         <td>Read Emails</td>

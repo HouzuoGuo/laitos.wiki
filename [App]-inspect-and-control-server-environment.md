@@ -1,12 +1,12 @@
 ## Introduction
-Via any of enabled laitos daemons, you may monitor server environment (such as memory usage) and control server program
-by locking it down or stopping it.
+Check server system health (such as memory usage), and issue controlling commands to the laitos program,
+such as locking and stopping the server daemons.
 
 ## Configuration
-Configuration is not needed for this feature.
+This app is always available for use and does not require configuration.
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .e <action>
 

@@ -1,8 +1,11 @@
 ## Introduction
-Via any of enabled laitos daemons, you may read news feeds and briefings via RSS.
+Read latest news and briefings via RSS.
 
 ## Configuration
-Under JSON object `Features`, construct a JSON object called `RSS` that has the following properties:
+This app is always available for use and does not require configuration.
+
+However, if wish to override the default news sources, under JSON object `Features`, construct a JSON
+object called `RSS` that has the following properties:
 <table>
 <tr>
     <th>Property</th>
@@ -41,7 +44,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .r skip count
 

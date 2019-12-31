@@ -2,7 +2,7 @@
 Via any of enabled laitos daemons, you may run operating system (shell) commands and read the response.
 
 ## Configuration
-Configuration is not required for this app.
+This app is always available for use and does not require configuration.
 
 However, if you wish to override the automatic detection of system shell interpreter, then navigate to JSON
 object `Features` and construct a JSON object called `Shell` with the following properties:
@@ -43,7 +43,7 @@ Here is an example:
 
 
 ## Usage
-Use any capable laitos daemon to invoke the app with a command:
+Use any capable laitos daemon to invoke the app:
 
     .s <shell command to run>
 
