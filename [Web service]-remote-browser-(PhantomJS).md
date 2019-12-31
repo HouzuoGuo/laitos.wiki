@@ -28,8 +28,8 @@ Construct the following properties under JSON key `HTTPHandlers`:
     <td>
         An arbitrary number above 20000 and below 65535.
         <br/>
-        It must not clash with port numbers from other components, such as the SlimerJS based remote browser, and
-        the toolbox "interactive web browser" feature.
+        It must not clash with port numbers from other components, such as that used by SlimerJS based remote browser, and
+        the "interactive web browser" app.
     </td>
     <td>(This is a mandatory property without a default value)
 </tr>

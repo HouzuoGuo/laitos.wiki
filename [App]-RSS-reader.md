@@ -1,5 +1,3 @@
-# Toolbox feature: RSS reader
-
 ## Introduction
 Via any of enabled laitos daemons, you may read news feeds and briefings via RSS.
 
@@ -43,7 +41,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run command:
+Use any capable laitos daemon to invoke the app with a command:
 
     .r skip count
 
@@ -53,6 +51,6 @@ Where `skip` is the number of latest feeds to discard, and `count` is the number
 Upon running this command, the feeds are downloaded from all sources at once, sorted in chronological order from latest
 to oldest, and then the `skip` and `count` parameters are taken into account.
 
-If some of the sources failed to respond, the command response will still collect feeds from working sources. The
-[system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance) daemon helps to check validity
-of the source URLs.
+If some of the sources failed to respond, the command response will still collect feeds from the remaining working sources.
+The program health report produced by [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
+daemon helps to discover invalid source URLs.

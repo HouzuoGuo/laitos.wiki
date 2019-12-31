@@ -7,7 +7,7 @@ A summary report is generated after each run and delivered to designated Email r
 System maintenance tasks comprise:
 
 (For laitos)
-- Validate configuration (such as API credentials for Twitter) used by toolbox commands and HTTP handlers.
+- Validate configuration (such as API credentials for Twitter) used by apps and HTTP handlers.
 - Collect latest daemon stats summary and collect latest log entries.
 - Install system software that are used by some of laitos components (such as remote controlled browser session).
 

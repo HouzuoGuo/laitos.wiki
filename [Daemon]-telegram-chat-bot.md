@@ -3,7 +3,7 @@
 ## Introduction
 Telegram Messenger is a popular mobile messaging app that excels in communication security.
 
-The chat bot enables you to run toolbox feature commands via chat messages.
+The chat bot enables you to invoke app commands via chat messages.
 
 ## Preparation
 Acquire an `AuthorizationToken` from Telegram Messenger by creating your own chat bot. Download and install Telegram
@@ -31,7 +31,7 @@ place into the configuration.
 <tr>
     <td>PerUserLimit</td>
     <td>integer</td>
-    <td>Maximum number of toolbox commands a chat may send in a second.</td>
+    <td>Maximum number of app commands a chat may send in a second.</td>
     <td>2 - good enough for personal use</td>
 </tr>
 </table>
@@ -83,14 +83,14 @@ Tell laitos to run chat bot daemon in the command line:
     sudo ./laitos -config <CONFIG FILE> -daemons ...,telegram,...
 
 ## Usage
-On Telegram Messenger application, find your newly created chat bot via the in-app Search function, then send toolbox
+On Telegram Messenger application, find your newly created chat bot via the in-app Search function, then send app
 command in a chat message. Wait a short moment, and the command response will be sent back to you via the same chat.
 
-Don't forget to put password PIN in front of the toolbox command!
+Remember to put password PIN in front of the app command.
 
 ## Tips
 - The chat bot server will not process messages that arrived before the server started, which means, you cannot leave a
   message to the chat bot while server is offline.
 - If you run multiple instances of laitos, feel free to use identical AuthorizationToken in all of their configuration.
-  Your toolbox command will be processed by all laitos instances simultaneously, and each instance will send its own
-  reply.
+  Your app command will be processed by all laitos instances simultaneously, and each instance will reply with their
+  own command response.

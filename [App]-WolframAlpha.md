@@ -1,5 +1,3 @@
-# Toolbox feature: WolframAlpha
-
 ## Introduction
 Via any of enabled laitos daemons, you may ask about weather and all sorts of questions on WolframAlpha - the
 computational knowledge engine.
@@ -47,7 +45,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run the following toolbox command:
+Use any capable laitos daemon to invoke the app with a command:
 
     .w this is a question for wolfram alpha to solve
 
@@ -57,4 +55,4 @@ A short moment later, WolframAlpha's answer will appear in the response.
 The application you created with WolframAlpha is for non-commercial use. As of 2017-11-07, you may use WolframAlpha for
 up to 2000 times in a month for non-commercial application.
 
-WolframAlpha is an incredibly powerful knowledge engine, it will happily answer questions from a large variety of topics
+WolframAlpha is an incredibly powerful knowledge engine, it will happily answer questions from a large variety of fields.

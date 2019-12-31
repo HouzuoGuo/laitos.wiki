@@ -1,8 +1,6 @@
-# Web service: toolbox features form
-
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the form offers a command
-entry text box, through which you may run any toolbox feature.
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the form offers a text field
+to submit app commands and displays the response.
 
 ## Configuration
 1. Under JSON key `HTTPHandlers`, write a string property called `CommandFormEndpoint`, value being the URL location
@@ -18,7 +16,7 @@ Here is an example:
     "HTTPHandlers": {
         ...
 
-        "CommandFormEndpoint": "/very-secret-toolbox-features-form",
+        "CommandFormEndpoint": "/very-secret-invoke-app-command",
 
         ...
     },
@@ -33,7 +31,7 @@ The form is hosted by web server, therefore remember to [run web server](https:/
 ## Usage
 In a web browser, navigate to `CommandFormEndpoint` of laitos web server.
 
-Enter PIN and toolbox command into the text box, click "Exec" button and observe the toolbox command output.
+Enter password PIN and app command into the text box, click "Exec" button and observe the app response.
 
 ## Tips
-- Make the URL location secure and hard to guess, it helps to secure this web service beyond toolbox's PIN protection!
+- Make the URL location secure and hard to guess, it helps to secure this web service beyond password PIN protection!

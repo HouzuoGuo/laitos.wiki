@@ -1,5 +1,3 @@
-# Toolbox feature: reading emails
-
 ## Introduction
 Via any of enabled laitos daemons, you may list and read emails via the standard IMAP protocol.
 
@@ -91,7 +89,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run commands:
+Use any capable laitos daemon to invoke the app with a command:
 - List latest emails: `.il account-nick skip count`, where `account-nick` is the account nick name from configuration
   (e.g. personal-mail), `skip` is the number of latest emails to discard (can be 0), and `count` is the number of emails
   to list after discarding.

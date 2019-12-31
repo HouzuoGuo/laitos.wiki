@@ -1,16 +1,14 @@
-# Toolbox feature: public institution contacts
-
 ## Introduction
 Via any of enabled laitos daemons, you may query contact information (telephone number, Email, etc) of various public
 institutions.
 
-As of 2017-10-30, the toolbox feature will only find contact information of several search-and-rescue institutions.
+As of 2017-10-30, the app will only find built-in contact information of several search-and-rescue institutions.
 
 ## Configuration
-Configuration is not needed for this feature.
+This app does not use configuration.
 
 ## Usage
-Use any capable laitos daemon to run the following toolbox command:
+Use any capable laitos daemon to invoke the app with a command:
 
     .c query-text
 

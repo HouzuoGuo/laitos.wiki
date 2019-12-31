@@ -21,12 +21,12 @@ Web Service Components
 * [Simple web proxy](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-simple-proxy)
 * [Remote browser (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(PhantomJS))
 * [Remote browser (SlimerJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(SlimerJS))
-* [Toolbox command form](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-toolbox-features-form)
+* [App command form](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-invoke-app-command)
 * [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook)
 * [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Microsoft-bot-hook)
 * [Recurring commands](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-recurring-commands)
 
-Toolbox Components
+Apps
 * [Use Twitter](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)
 * [Use WolframAlpha](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-WolframAlpha)
 * [Wild joke](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-wild-joke)

@@ -2,10 +2,10 @@
 
 ## Introduction
 Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service hosts channels
-of pre-configured toolbox commands that are run at regular interval, and let user retrieve the command results in JSON
+of pre-configured app commands that are run at regular interval, and let user retrieve the command results in JSON
 array from each channel.
 
-While the service is online, user may add more toolbox commands and put text messages directly into command results via
+While the service is online, user may add more app commands and put text messages directly into command results via
 an HTML form served by this service on the same HTTP endpoint. These transient commands are not memorised and will be
 lost upon program restart.
 
@@ -27,7 +27,7 @@ usage for monitoring, or the latest list of mails in inbox.
 <tr>
     <td>IntervalSec</td>
     <td>integer</td>
-    <td>The interval (seconds) at which pre-configured and transient commands toolbox commands should be executed.</td>
+    <td>The interval (seconds) at which pre-configured and transient app commands should be executed.</td>
 </tr>
 <tr>
     <td>MaxResults</td>
@@ -38,8 +38,7 @@ usage for monitoring, or the latest list of mails in inbox.
     <td>PreConfiguredCommands</td>
     <td>array of strings</td>
     <td>
-        Full toolbox commands (with PIN/shortcut/PLT special directive) that will begin to run as soon as the service is
-        online.
+        App commands (with PIN/shortcut/PLT special directive) that will run at regular interval.
         <br/>
         Leave empty if you do not plan for any command to run automatically, you can still add transient commands using
         the HTML form.
@@ -88,15 +87,15 @@ Here is an example setup:
 The form is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
-Pre-configured commands (if any) will begin to run automatically as soon as laitos starts up. To retrieve command
-results, use an HTTP client (such as web browser) to access the endpoint URL (HTTP GET):
+Pre-configured commands (if any) will run periodically and automatically as soon as laitos starts up.
+To retrieve command results, use an HTTP client (such as web browser) to access the endpoint URL (HTTP GET):
 
     /very-secret-recurring-commands?retrieve=my-secret-channel-alpha
 
-The historic command results will be returned in a JSON array and then immediately deleted.
+The historical command results will be returned in a JSON array and then immediately deleted.
 
-To add transient toolbox commands, clear transient toolbox commands, and to push messages directly into command results,
-access the endpoint URL without additional parameter and use the HTML form:
+To add transient app commands, clear transient app commands, or to push messages directly into command results,
+visit the endpoint URL in a web browser and use the web form:
 
     /very-secret-recurring-commands
 

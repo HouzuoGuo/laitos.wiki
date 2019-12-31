@@ -53,27 +53,27 @@ Here are the supported OIDs (object identifiers):
 <tr>
     <td>1.3.6.1.4.1.52535.121.105</td>
     <td>integer</td>
-    <td>Number of goroutines</td>
+    <td>Number of live goroutines</td>
 </tr>
 <tr>
     <td>1.3.6.1.4.1.52535.121.110</td>
     <td>integer</td>
-    <td>Number of toolbox commands executed</td>
+    <td>Total number of app commands executed</td>
 </tr>
 <tr>
     <td>1.3.6.1.4.1.52535.121.111</td>
     <td>integer</td>
-    <td>Number of web server requests served</td>
+    <td>Total number of requests served by the web server</td>
 </tr>
 <tr>
     <td>1.3.6.1.4.1.52535.121.112</td>
     <td>integer</td>
-    <td>Number of SMTP conversations served</td>
+    <td>Total number of conversations served by the SMTP server</td>
 </tr>
 <tr>
     <td>1.3.6.1.4.1.52535.121.114</td>
     <td>integer</td>
-    <td>Number of auto-unlock events</td>
+    <td>Total number of laitos supervisor password auto-unlock events</td>
 </tr>
 <tr>
     <td>1.3.6.1.4.1.52535.121.115</td>

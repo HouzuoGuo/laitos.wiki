@@ -1,5 +1,3 @@
-# Toolbox feature: interactive web browser (PhantomJS)
-
 ## Introduction
 Via any of enabled laitos daemons, you may browse the Internet via text-based commands.
 
@@ -69,7 +67,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run these commands.
+Use any capable laitos daemon to invoke the app.
 
 To visit a website:
 - Go to a new URL via `.bg example.com`

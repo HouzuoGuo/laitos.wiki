@@ -1,5 +1,3 @@
-# Toolbox feature: Wild joke
-
 ## Introduction
 Via any of enabled laitos daemons, grab a quick laugh from the Internet. The joke entry is one of:
 - [Chuck Norris](https://api.chucknorris.io/jokes/random)
@@ -7,10 +5,10 @@ Via any of enabled laitos daemons, grab a quick laugh from the Internet. The jok
 - [Generic joke](https://08ad1pao69.execute-api.us-east-1.amazonaws.com/dev/random_joke)
 
 ## Configuration
-Configuration is not needed for this feature.
+This app does not use configuration.
 
 ## Usage
-Use any capable laitos daemon to run the following toolbox command:
+Use any capable laitos daemon to invoke the app with a command:
 
     .j
 

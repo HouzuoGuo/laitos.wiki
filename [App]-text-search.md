@@ -1,5 +1,3 @@
-# Toolbox feature: text search
-
 ## Introduction
 Via any of enabled laitos daemons, you may look for search terms among plain text files, such as telephone book or
 dictionary.
@@ -32,7 +30,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run the following toolbox command:
+Use any capable laitos daemon to invoke the app with a command:
 
     .g shortcut-word search-text
 

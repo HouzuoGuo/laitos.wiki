@@ -4,9 +4,9 @@ The rich set of components not only covers the basic needs of hosting a personal
 but also provide advanced capabilities to satisfy the geeky nature inside of you!
 
 laitos components go into three categories:
-- Daemons - web server, mail server, and chat bots. Daemons grant access to all toolbox features.
-- Rich web services - specialised web utilities for the web server.
-- Toolbox features - offer PIN-protected daemons access to emails, posting to Twitter, etc.
+- Apps - reading news and Emails, make a Tweet, ask about weather, etc.
+- Daemons - web/mail/DNS servers, chat bots, etc. Many daemons offer access to apps, protected with a password PIN.
+- Rich web services - useful web-based utilities hosted by the web server.
 
 ## Daemons
 <table>
@@ -105,7 +105,7 @@ The following services are hosted by web server and enabled on your demand:
     <tr>
         <td>Toolbox command form</td>
         <td>Run toolbox commands via a web form.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-toolbox-features-form" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-invoke-app-command" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>Twilio telephone/SMS hook</td>

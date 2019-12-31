@@ -4,12 +4,6 @@
 Via any of enabled laitos daemons, you may send Emails to friends and anyone online.
 
 ## Configuration
-This toolbox feature uses
-
-Complete the common outgoing mail configuration, and this feature will be automatically enabled.
-
-
-## Configuration
 Complete all of the following:
 - The common [outgoing mail configuration](https://github.com/HouzuoGuo/laitos/wiki/Outgoing-mail-configuration).
 - Under JSON object `Features`, construct a JSON object called `SendMail`:

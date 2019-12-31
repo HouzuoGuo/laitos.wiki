@@ -1,5 +1,3 @@
-# Toolbox feature: make calls and send SMS
-
 ## Introduction
 Via any of enabled laitos daemons, you may leave a voice message to friends and send them SMS.
 
@@ -67,7 +65,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run commands:
+Use any capable laitos daemon to invoke the app with a command:
 - Leave a voice message: `.pc +123456789 this is the voice message content`. Make sure the destination number comes with
   country code and there is no extra space or symbol among the numbers. The message will be spoken and repeated twice.
 - Send an SMS: `.pt +123456789 this is the text message content`. Make sure the destination number comes with country

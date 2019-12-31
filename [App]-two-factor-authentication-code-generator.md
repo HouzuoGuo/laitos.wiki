@@ -1,5 +1,3 @@
-# Toolbox feature: two factor authentication code generator
-
 ## Introduction
 Via any of enabled laitos daemons, you may generate two 2FA code for Internet accounts such as Google, Microsoft,
 Facebook, etc.
@@ -35,13 +33,13 @@ Third, retrieve encryption parameters from encrypted secrets:
         salt=52F078F92F6B5744
         key=EE26A871D2478C51E5091B142E09639F8F001163D89EE6DF21A19C5322236368
         iv =9355455468BA2C18137B89F6874ADECC
-2. There is now an important decision to make. The toolbox feature configuration stores part of the key prefix, and when
-   you use the feature you will have to supply rest of the key. In the example, if configuration has the key prefix
-   `EE26A871D2478C51E5091B142E09639F8F001163D89EE6DF21A19C5322`, then you will have to enter the rest `236368` every
-   time you use this feature. Do not reveal too much of the key in feature configuration, the balance between
-   convenience VS security is your choice. Generally speaking, leaving 12 key characters to be supplied every time is
-   secure enough.
-3. Note down the entire IV value and key prefix of your desired length, they will now be used in feature configuration.
+2. There is now an important decision to make. The app configuration stores part of the key prefix, and when
+   you use the app you will have to supply rest of the key. In the example, if configuration has the key prefix
+   `EE26A871D2478C51E5091B142E09639F8F001163D89EE6DF21A19C5322`, then you will have to enter the rest `236368` with the 
+   command you entered for the app. Do not reveal too much of the key in app configuration, the balance between
+   convenience VS security is your choice. Generally speaking, leaving 12 key characters out of the configuration
+   is secure enough.
+3. Note down the entire IV value and key prefix of your desired length, they will now be used in the app configuration.
 
 ## Configuration
 Under JSON object `Features`, construct a JSON object called `TwoFACodeGenerator` that has an inner object called
@@ -99,7 +97,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run the following toolbox command:
+Use any capable laitos daemon to invoke the app with a command:
 
     .2 rest-of-the-key account-search
 

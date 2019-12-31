@@ -1,7 +1,5 @@
-# Toolbox feature: Twitter
-
 ## Introduction
-Via any of enabled laitos daemons, you may post Tweets and read tweets from home time-line.
+Post Tweets and read tweets from home time-line.
 
 ## Preparation
 Create your very own Twitter application:
@@ -70,7 +68,7 @@ Here is an example:
 </pre>
 
 ## Usage
-Use any capable laitos daemon to run commands:
+Use any capable laitos daemon to invoke the app:
 - Post a tweet: `.tp tweet content`, a short moment later the command response will say a number that is length of
   tweet.
 - Read latest tweets from home time-line: `.tg skip count`, where `skip` is the number of latest tweets to discard, and

@@ -1,10 +1,8 @@
-# Daemon: mail server
-
 ## Introduction
 The mail server forwards arriving mails as-is to your personal mail address. No mails are stored on the server after
 they are forwarded.
 
-With additional configuration, the server will process toolbox feature command from incoming mail, and mail response to
+With additional configuration, the server will invoke app commands from incoming mail, and mail response to
 the sender.
 
 For communication secrecy, the server supports StartTLS operation and identifies itself with TLS certificate.
@@ -107,14 +105,14 @@ Here is a minimal setup example that enables TLS as well:
 </pre>
 
 ## Toolbox command processor
-In order for mail server to process toolbox feature commands from mail content, complete all of the following:
+In order for mail server to invoke app commands from mail content, complete all of the following:
 
 1. Follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration for
    JSON key `MailFilters`.
 2. Follow [outgoing mail configuration](https://github.com/HouzuoGuo/laitos/wiki/Outgoing-mail-configuration) to
    construct configuration for sending mail replies.
 
-Here is a minimal setup example that supports toolbox command processing:
+Here is an example:
 <pre>
 {
     ...
@@ -210,10 +208,8 @@ Send a test mail with subject, text, and attachments to any name under `MyDomain
 a short moment, check the inbox on any of `ForwardTo` address (e.g. `me@example.com`), the test mail should arrive at
 all of the `ForwardTo` addresses.
 
-To try the toolbox command processor, send a mail with any subject, and write down toolbox command in the mail body.
-Send it out, wait a short moment, and check the sender's inbox for command response.
-
-Don't forget to put password PIN in front of the toolbox command!
+Try invoking an app command - send laitos server an email with arbitrary subject, and write down password PIN and app
+command in the content body. Look for the command response in an email replied to the sender.
 
 ## Tips
 - Mail servers are often targeted by spam mails - but don't worry, use a personal mail service that comes with strong

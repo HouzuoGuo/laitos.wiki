@@ -1,7 +1,5 @@
-# Daemon: serial port communicator
-
 ## Introduction
-The serial port communicator daemon continuously looks for newly connected devices on serial ports and enables them to invoke toolbox commands at 1200 baud/second.
+The serial port communicator daemon continuously looks for newly connected devices on serial ports and enables them to run app commands 1200 baud/second.
 
 ## Configuration
 Construct the following JSON object and place it under key `SerialPortDaemon` in configuration file:
@@ -26,7 +24,7 @@ Construct the following JSON object and place it under key `SerialPortDaemon` in
 </tr>
 </table>
 
-Then follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct toolbox command processor configuration in JSON key `SerialPortFilters`.
+Then follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct app command processor configuration in JSON key `SerialPortFilters`.
 
 Here is a complete example:
 
@@ -75,7 +73,7 @@ Tell laitos to run the daemon in the command line:
 ## Usage
 1. Configure serial port device to communicate at 1200 baud/second - this is often achieved by manipulating a physical switch or altering a device software setting.
 2. Connect the device to the computer running laitos software, laitos software continuously scans computer serial ports (determined by configuration `DeviceGlobPatterns`) to look for newly connected devices every 3 seconds.
-3. Wait for 3 seconds and then the serial port device may begin sending toolbox commands and read their command responses.
+3. Wait for 3 seconds and then the serial port device may begin sending app commands and read their command responses.
 
 ## Tips
 Arduino-compatible and ESP32-based micro-controllers are easily programmable, and work well as serial communication device operating at 1200 baud/second.

@@ -1,8 +1,8 @@
 # Web service: Microsoft bot hook
 
 ## Introduction
-Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the web service is triggered
-by Microsoft bot framework to offer access to all toolbox features via chat (such as Skype).
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), users can chat
+with laitos server and invoke app commands, using programs supported by Microsofot bot framework such as Skype.
 
 ## Preparation
 1. Sign up for a Microsoft account and visit [Microsoft Bot Framework](https://dev.botframework.com/).
@@ -68,7 +68,7 @@ The service is hosted by web server, therefore remember to [run web server](http
 Visit [My bots](https://dev.botframework.com/bots), and then click bot name to enter "Connect to channels" page. From
 there, click a channel name such as "Skype" to add bot into Skype contacts.
 
-Initiate a chat with bot and enter password PIN followed by toolbox command, a short while later the command result will
+Initiate a chat with bot and enter password PIN followed by app command, a short while later the command result will
 arrive in a chat reply.
 
 ## Tips
