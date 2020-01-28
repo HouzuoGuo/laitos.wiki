@@ -1,5 +1,3 @@
-# Web service: remote browser (SlimerJS)
-
 ## Introduction
 Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service renders websites
 on laitos server and let you interact with it via mouse and keyboard input. It may be used for:
