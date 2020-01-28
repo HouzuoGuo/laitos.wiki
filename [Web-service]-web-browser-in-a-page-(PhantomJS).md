@@ -4,8 +4,8 @@ on laitos server and let you interact with it via mouse and keyboard input. It m
 - Browsing websites internal to laitos host.
 - Enable outdated computers (e.g. Windows 95 + Mosaic browser) to enjoy rich experience of modern web.
 
-Be ware that PhantomJS is an old software that may not render some modern web sites. Consider using the remote browser
-based on [SlimerJS](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(SlimerJS)), which
+Be ware that PhantomJS is an old software that may not properly display modern web sites. Consider using the remote browser
+based on [SlimerJS](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-web-browser-in-a-page-(SlimerJS)), which
 is better in many ways.
 
 ## Configuration

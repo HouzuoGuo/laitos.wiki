@@ -93,14 +93,14 @@ The following services are hosted by web server and enabled on your demand:
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-simple-proxy" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>Remote browser (PhantomJS)</td>
+        <td>Web browser in a page (PhantomJS)</td>
         <td>Hand you control over a remote browser app that runs on laitos server. It uses the older PhantomJS technology.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(PhantomJS)" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-web-browser-in-a-page-(PhantomJS)" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>Remote browser (SlimerJS)</td>
+        <td>Web browser in a page (SlimerJS)</td>
         <td>Hand you control over a remote browser app that runs on laitos server. It uses the newer SlimerJS technology.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-remote-browser-(SlimerJS)" target="_blank">Link</a></td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-web-browser-in-a-page-(SlimerJS)" target="_blank">Link</a></td>
     </tr>
     <tr>
         <td>App command form</td>
