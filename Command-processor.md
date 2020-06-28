@@ -1,7 +1,7 @@
 # Command processor
 
 ## Introduction
-The following daemon components have an embedded command processor to let users invoke app commands:
+The following daemon components allow users to invoke app commands:
 - [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
 - [Mail server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-mail-server)
 - [Serial port communicator](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-serial-port-communicator)
@@ -15,7 +15,7 @@ During app command invocation, the following actions take place:
 1. The user enters a command, for example, by using the "invoke app command" web service form, or by sending an app command
    in an Email addressed to laitos mail server. (e.g. `mypass .e info`)
 2. laitos validates the password PIN from the input command to match configuration from `PINAndShortcuts`, or if the input
-   is a shortcut, expands the shortcut into full command without looking for a password PIN.
+   is a shortcut, laitos expands the shortcut into full command without looking for a password PIN.
 3. laitos walks the app command (not the password PIN) through `TranslateSequences` mechanism that replaces sequence of
    characters by a different sequence.
 4. laitos identifies the app (e.g. `.e` for program control) and gives the app remainder of the command input for parameters.
@@ -187,6 +187,22 @@ Here are the comprehensive list of `.app_identifier` identifiers:
 - `.s` - [Run system commands](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-run-system-commands)
 - `.t` - [Read and post tweets](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)
 - `.w` - [WolframAlpha](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-WolframAlpha)
+
+### Use one-time-password in place of password PIN
+If you become concerned of eavesdroppers that might maliciously intercept the password PIN, consider using one-time-password in place of password PIN in an
+app command input. Follow these steps:
+
+1. Download and install a two factor authentication code generator, such as [Authy](https://authy.com/) app.
+2. In the app, create a new time-based account, name it "LaitosOTP1", and instead of scanning a QR code, manually enter the password PIN for the secret.
+3. In the app, create another time-based account, name it "LaitosOTP2", and instead of scanning a QR code, manually enter the reversed password PIN for the secret.
+
+Back to laitos, enter an app command this way: `LaitosOTP1LaitosOTP2 .app_identifier ...`. Each OTP has 6 digits, put the two OTPs together with no space in between.
+Should a malicious eavesdropper intercept the communication, the eavesdropper will not be able to recover your password PIN.
+
+Enforced by laitos server, an OTP combo may only be used with one app command until the OTP expires, for example, if that OTP 1 is `123123` and OTP 2 is `789789`:
+- User may repeatedly execute app command `123123789789 .s echo hello` arbitrary number of times via any daemon.
+- User may not execute command `123123789789 .s echo hello` and then `123123789789 .s echo hoho`, the first command will succeed but laitos will refuse to execute
+  the second "hoho" command by saying "the TOTP has already been used with a different command".
 
 ### Override output length and timeout restriction
 Prepend the lower case string "plt" and three parameters to an app command, to position (skip) first N characters from the command output,
