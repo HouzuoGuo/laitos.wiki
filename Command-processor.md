@@ -158,18 +158,17 @@ and [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-
 
 In the example:
 - For SMS, `LintText` compacts result and limits length to 160 characters.
-- `PINAndShortcuts` has a strong password and three shortcut commands.
-- Some dumb phones cannot enter `|` pipe character in SMS, `TranslateSequences` helps them to enter the character
-  via `#/` instead.
+- `PINAndShortcuts` uses a strong password for app command access, and defines three shortcuts - each translates into a command without having to enter the password.
+- Certain old mobile phones cannot enter the pipe character `|` in an SMS, `TranslateSequences` helps those phones to enter a pipe character via combo `#/` instead.
 
 ## Usage
 App command looks like:
 
-    PIN .app_identifier parameter1 parameter2 parameter3 ...
+    PasswordPIN .app_identifier parameter1 parameter2 parameter3 ...
 
 Where:
-- `.app_identifier` is a short text string that identifies the app to invoke. Pay attention to the leading `.` dot.
-- Parameters are passed as-is to the app for interpretation.
+- `.app_identifier` is a short text string that identifies the app to invoke. Pay attention to the mandatory leading `.` dot.
+- Parameters are passed as-is to the specified app as its input.
 
 Here are the comprehensive list of `.app_identifier` identifiers:
 
@@ -189,27 +188,27 @@ Here are the comprehensive list of `.app_identifier` identifiers:
 - `.t` - [Read and post tweets](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)
 - `.w` - [WolframAlpha](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-WolframAlpha)
 
-### The special "PLT" command prefix
-"PLT" is a special command prepended to an ordinary command, in order to seek to position among result output,
-and temporarily modify max length and timeout restriction. The usage is:
+### Override output length and timeout restriction
+Prepend the lower case string "plt" and three parameters to an app command, to position (skip) first N characters from the command output,
+override the output length restriction, and/or override the command execution timeout:
 
-    PIN .plt <SKIP> <MAX LENGTH> <TIMEOUT SECONDS> .app_identifier parameter1 parameter 2 parameter 3 ...
+    .plt <SKIP> <MAX LENGTH> <TIMEOUT SECONDS> PasswordPIN .app_identifier parameter1 parameter 2 parameter 3 ...
 
 Where:
 - `<SKIP>` is the number of characters to discard from beginning of the result output.
-- `<MAX LENGTH>` is the number of characters to respond. It overrides `MaxLength` of `LintText`.
-- `<TIMEOUT SECONDS>` is the maximum number of seconds for the app to run. It overrides the usual timeout limit configured in daemons.
+- `<MAX LENGTH>` is the maximum number of characters to collect from command response. It overrides `MaxLength` of `LintText` as well as
+  certain daemons' internal default limit.
+- `<TIMEOUT SECONDS>` is the maximum number of seconds the app may spend to execute the command. It overrides daemon's internal default limit.
 
-Take an example - command `mypassword .il work-mail 0 10`(list 10 Email subjects) is issued to Telegram bot that
-gives it 30 seconds to run and restricts output to 76 characters, resulting in the following response:
+Take an example - a user uses the Telegram bot daemon to execute command `mypassword .il work-mail 0 10` (get the latest 10 Email subjects).
+The user previously configured `LintText` to restrict output to only 76 characters, and Telegram bot internally spends at most 30 seconds to
+execute a command. These constraints would result in this incomplete response:
 
     1 me@example.com Project roadmap
     2 me@example.com Holiday greetings
     3
 
-Due to combination of `MaxLength` restriction and possible timeout condition, we did not see the remaining 7 Email subjects.
-Let us try PLT to retrieve the full output - skip the 2 Emails we have already seen, override `MaxLength` to 10000 and
-timeout to 60 seconds:
+Let us try to retrieve the full output - skip the 2 Email subjects already seen, override `MaxLength` to 10000 and timeout to 60 seconds:
 
     .plt 75 10000 60 mypassword .il work-mail 0 10
 

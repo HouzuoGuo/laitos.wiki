@@ -114,7 +114,7 @@ laitos works with the following system package managers for installing and updat
 <tr>
     <td>TuneLinux</td>
     <td>true/false</td>
-    <td>Automatically tune Linux kernel parameters for optimal performance.</td>
+    <td>Automatically tune server kernel parameters for enhnaced performance and security.</td>
     <td>(Not used) false</td>
     <td>Linux</td>
 </tr>
