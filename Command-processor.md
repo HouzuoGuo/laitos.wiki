@@ -66,7 +66,7 @@ Optional `TranslateSequences` - translate sequence of command characters to a di
 </tr>
 </table>
 
-Mandatory `LintText` - compact and clean command result:
+Mandatory `LintText` - compact and clean up command output text:
 <table>
 <tr>
     <th>Property</th>
@@ -76,27 +76,39 @@ Mandatory `LintText` - compact and clean command result:
 <tr>
     <td>CompressSpaces</td>
     <td>true/false</td>
-    <td>Compress consecutive space characters into a single space character.</td>
+    <td>
+      Replace consecutive space characters into a single space character.
+      This helps to compact the output text.
+    </td>
 </tr>
 <tr>
     <td>CompressToSingleLine</td>
     <td>true/false</td>
-    <td>Connect all lines by semi-colon(;) character</td>
+    <td>
+      Repalce line breaks with a semi-colon (;) character.
+      This helps to display the output on devices unable to display multi-line text.
+    </td>
 </tr>
 <tr>
     <td>KeepVisible7BitCharOnly</td>
     <td>true/false</td>
-    <td>Only keep Latin letters/digits/symbols and discard letters from other languages.</td>
+    <td>
+      Retain Latin letters, digits, and symbols, discard the rest such as Cyrillic and CJK characters.
+      This helps to display the output on devices that are unable to display richer character sets.
+    </td>
 </tr>
 <tr>
     <td>TrimSpaces</td>
     <td>true/false</td>
-    <td>Remove leading and trailing space characters.</td>
+    <td>
+      Remove leading and trailing space characters.
+      This helps to compact the output text.
+    </td>
 </tr>
 <tr>
     <td>MaxLength</td>
     <td>integer</td>
-    <td>Only keep this many characters in the result, discard the remaining ones.</td>
+    <td>Maximum number of characters to retain in the command output. Remaining text is discarded.</td>
 </tr>
 </table>
 
@@ -110,12 +122,17 @@ Optional `NotifyViaEmail` - send notification Email for the command input and re
 <tr>
     <td>Recipients</td>
     <td>array of strings</td>
-    <td>Email addresses that will be notified with app commands and command response.</td>
+    <td>These Email addresses will receive a message with each input app command and command response.</td>
 </tr>
 </table>
 
 To enable Email notification, please also follow [outgoing mail configuration](https://github.com/HouzuoGuo/laitos/wiki/Outgoing-mail-configuration)
 to construct configuration for sending Email responses.
+
+In order to protect encryption secret, the notification Email will hide the input command for laitos 2FA code generator app and
+AES-encrypted text search app, though the result (2FA codes and encrypted text search result) will still appear in the Email mesage.
+
+
 
 ## Configuration example
 Here is an example configuration for [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server),
