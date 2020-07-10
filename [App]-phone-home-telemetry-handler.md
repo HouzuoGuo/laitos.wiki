@@ -91,6 +91,11 @@ may optionally include an app command that they would like this server to run. I
 This app is not used in manual ways, instead, the [phome home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry)
 constructs a command intended for this app and transmits it automatically.
 
+The term "monitored subject" refers to the telemetry message sender - the one constructing app command with sender's system information, and may
+be running phone home daemon to send telemetry messages automatically; on the other hand "laitos server" refers to the server host of laitos
+software, the one running daemon programs (web server, DNS server, etc) that are capable of executing app commands, and stores received telemetry
+messages in memory.
+
 For programming reference, the app command is invoked this way:
 
     .0m Field1\x1fField2\x1fField3\x1....
@@ -102,21 +107,42 @@ Here are the 9 fields:
 
 1. Host name.
 2. An app command that the monitored subject would like laitos server to run (e.g. `MessageProcessorFiltersPasswordPIN .s echo 456`).
-3. The app command that the monitored subject previously requested laitos server to run (e.g. `MessageProcessorFiltersPasswordPIN .s echo 123`).
-4. laitos server's response to the command from the 3rd field (e.g. `123`).
+3. The app command that the laitos server previously asked the monitored subject to run (e.g. `PhoneHomePasswordPIN.s echo 123`).
+4. Monitored subject's response in response to the command from 3rd field (e.g. `123`).
 5. Platform name - `GOOS-GOARCH` (e.g. `linux-amd64`).
 6. Comment - program status, system load and memory usage, etc. This comment text is identical to the output of `.e info` from
    [program control app](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-inspect-and-control-server-environment).
 7. Public IP address.
-8. The Unix timestamp (in second) at which laitos server received the app command from the 3rd field.
-9. The duration (in seconds) it took for laitos server to execute the app command from the 3rd field.
+8. The Unix timestamp (in second) at which the monitored subject received the app command from the 3rd field.
+9. The duration (in seconds) it took for the monitored subject to execute the app command from the 3rd field.
 
 If due to memory/protocol constraints a monitored subject cannot transmit all 9 fields, it is OK for it to omit any number of the rightmost fields.
-In fact the first field (host name) is the only mandatory field.
+In fact the first field (host name) is the only mandatory field. The fields are intentionally ordered from most important to least important.
 
-Therefore, the fields are ordered from most important to least important.
+The app response comes in a JSON string:
+
+<pre>
+{
+    "CommandRequest": {
+        "Command": "`PhoneHomePasswordPIN.s echo 456`" <-- laitos server would like monitored subject to run this app command
+    },
+    "CommandResponse": {
+        "Command": "`MessageProcessorFiltersPasswordPIN.s echo 456`", <-- monitored subject previously asked laitos server to run this app command
+        "ReceivedAt": 1234567,                                        <-- unix timestamp at which laitos server received the app command
+        "Result": "456",                                              <-- app command execution result
+        "RunDurationSec": 3                                           <-- the duration it took for the app command to execute
+    }
+}
+</pre>
+
+Upon receiving the app response in JSON, the phone home daemon will log the command response and honor the command request.
 
 ## Tips
-In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`)shows up
-in the 3rd (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover line
-breaks from them when decoding the fields.
+- In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`)shows
+  up in the 3rd (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover line
+  breaks from them when decoding the fields.
+- The app tightly integrates with the [phone home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry), working together
+  they allow monitored subjects and laitos server to execute custom app commands on each other - with a high degree of reliability. The mechanism codenamed
+  "store&forward message processor" allows either party to repeatedly send identical command to the other party, ensuring a very high likelihood of success
+  delivery, and automatically prevents repeated execution of identical app commands, while retaining command result in memory for the requesting party to
+  retrieve.
