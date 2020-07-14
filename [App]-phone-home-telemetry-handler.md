@@ -59,7 +59,7 @@ may optionally include an app command that they would like this server to run. I
 
     "`MessageProcessorFilters`": {
         "PINAndShortcuts": {
-            "PIN": "mypassword",
+            "PIN": "MessageProcessorFiltersPasswordPIN",
             "Shortcuts": {
                 "watsup": ".eruntime",
                 "EmergencyStop": ".estop",
@@ -106,9 +106,9 @@ of telemetry information sender (the monitored subject), A field without informa
 Here are the 9 fields:
 
 1. Host name.
-2. An app command that the monitored subject would like laitos server to run (e.g. `MessageProcessorFiltersPasswordPIN .s echo 456`).
-3. The app command that the laitos server previously asked the monitored subject to run (e.g. `PhoneHomePasswordPIN.s echo 123`).
-4. Monitored subject's response in response to the command from 3rd field (e.g. `123`).
+2. An app command that the monitored subject would like laitos server to run (e.g. `MessageProcessorFiltersPasswordPIN .s echo 123`).
+3. The app command that the laitos server previously asked the monitored subject to run (e.g. `PhoneHomePasswordPIN.s echo 456`).
+4. Monitored subject's response in response to the command from 3rd field (e.g. `456`).
 5. Platform name - `GOOS-GOARCH` (e.g. `linux-amd64`).
 6. Comment - program status, system load and memory usage, etc. This comment text is identical to the output of `.e info` from
    [program control app](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-inspect-and-control-server-environment).
@@ -127,9 +127,9 @@ The app response comes in a JSON string:
         "Command": "`PhoneHomePasswordPIN.s echo 456`" <-- laitos server would like monitored subject to run this app command
     },
     "CommandResponse": {
-        "Command": "`MessageProcessorFiltersPasswordPIN.s echo 456`", <-- monitored subject previously asked laitos server to run this app command
+        "Command": "`MessageProcessorFiltersPasswordPIN.s echo 123`", <-- monitored subject previously asked laitos server to run this app command
         "ReceivedAt": 1234567,                                        <-- unix timestamp at which laitos server received the app command
-        "Result": "456",                                              <-- app command execution result
+        "Result": "123",                                              <-- app command execution result
         "RunDurationSec": 3                                           <-- the duration it took for the app command to execute
     }
 }
@@ -138,11 +138,13 @@ The app response comes in a JSON string:
 Upon receiving the app response in JSON, the phone home daemon will log the command response and honor the command request.
 
 ## Tips
-- In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`)shows
-  up in the 3rd (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover line
-  breaks from them when decoding the fields.
+- In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`) shows
+  up in the 4th (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover
+  line breaks from them when decoding the fields.
 - The app tightly integrates with the [phone home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry), working together
   they allow monitored subjects and laitos server to execute custom app commands on each other - with a high degree of reliability. The mechanism codenamed
   "store&forward message processor" allows either party to repeatedly send identical command to the other party, ensuring a very high likelihood of success
-  delivery, and automatically prevents repeated execution of identical app commands, while retaining command result in memory for the requesting party to
-  retrieve.
+  delivery.
+- When the app and phone home daemon (if used) ask each other to run custom app commands, each of them will retain their most recent custom app command and
+  response in-memory for up to 3000 seconds. If a custom app command duplicates that which was previously run, the duplicated app command will be ignored.
+  The JSON response will then return the custom command and response ran previously.
