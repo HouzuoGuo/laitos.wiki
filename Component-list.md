@@ -113,6 +113,11 @@ The following services are hosted by web server and enabled on your demand:
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-invoke-app-command" target="_blank">Link</a></td>
     </tr>
     <tr>
+        <td>Simple app command execution API</td>
+        <td>A command-line friendly API for executing app commands.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-simple-app-command-execution-API" target="_blank">Link</a></td>
+    </tr>
+    <tr>
         <td>Twilio telephone/SMS hook</td>
         <td>Run app commands on telephone, SMS, satellite terminals via Twilio platform (telephone and SMS programming).</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook" target="_blank">Link</a></td>
