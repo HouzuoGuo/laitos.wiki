@@ -9,7 +9,7 @@ This app is not used in manual ways, instead:
 - On a monitored subject, the [phome home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry)
   automatically contacts a laitos server collecting telemetry information by invoking this app on that server.
 - On the laitos server, the [telemetry reports web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-telemetry-reports)
-  offers an HTTP interface for operator to read telemetry reports or send an app command for a monitored subject to run.
+  offers an HTTP interface for reading telemetry reports and sending app command for a monitored subject to run.
 
 ## Configuration
 Under JSON object `Features`, construct a JSON object called `MessageProcessor` that has the following properties:
@@ -138,13 +138,14 @@ The app response comes in a JSON string:
 Upon receiving the app response in JSON, the phone home daemon will log the command response and honor the command request.
 
 ## Tips
-- In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`) shows
-  up in the 4th (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover
-  line breaks from them when decoding the fields.
+- If a monitored subject is not heard from for 3 consecutive days, it will be removed (cleaned up) from memory.
 - The app tightly integrates with the [phone home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry), working together
   they allow monitored subjects and laitos server to execute custom app commands on each other - with a high degree of reliability. The mechanism codenamed
-  "store&forward message processor" allows either party to repeatedly send identical command to the other party, ensuring a very high likelihood of success
+  "store&forward message processor" allows either party to repeatedly send identical command to the other party, to ensure a very high likelihood of success
   delivery.
 - When the app and phone home daemon (if used) ask each other to run custom app commands, each of them will retain their most recent custom app command and
   response in-memory for up to 3000 seconds. If a custom app command duplicates that which was previously run, the duplicated app command will be ignored.
   The JSON response will then return the custom command and response ran previously.
+- In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`) shows
+  up in the 4th (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover
+  line breaks from them when decoding the fields.
