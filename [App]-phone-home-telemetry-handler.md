@@ -2,14 +2,19 @@
 The telemetry handler (code named "store&forward message processor") reads telemetry information fields from input
 parameters, and stores them in memory, associated with the host field presented in the input.
 
-A monitored subject capable of sending telemetry information contacts laitos via any of the enabled laitos daemons,
-and uses this app to report their telemetry status.
+A monitored subject capable of sending telemetry information contacts laitos on this app via any of the enabled
+laitos daemons.
 
 This app is not used in manual ways, instead:
 - On a monitored subject, the [phome home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry)
   automatically contacts a laitos server collecting telemetry information by invoking this app on that server.
-- On the laitos server, the [telemetry reports web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-telemetry-reports)
-  offers an HTTP interface for reading telemetry reports and sending app command for a monitored subject to run.
+- On the laitos server, the [telemetry records web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-telemetry-reports)
+  offers an HTTP interface for reading collected telemetry records and memorising app command for a monitored subject to run.
+
+In this article, the term "monitored subject" refers to the telemetry record sender - the one constructing app command
+with sender's system information, and quite likely running phone home daemon to send telemetry records automatically;
+on the other hand "laitos server" refers to the server host of laitos software, the one running daemon programs (web
+server, DNS server, etc) that are capable of executing app commands, and stores received telemetry records in memory.
 
 ## Configuration
 Under JSON object `Features`, construct a JSON object called `MessageProcessor` that has the following properties:
@@ -24,8 +29,8 @@ Under JSON object `Features`, construct a JSON object called `MessageProcessor` 
 <tr>
     <td>MaxReportsPerHostName</td>
     <td>positive integer</td>
-    <td>Maximum number of reports retained in memory for each monitored subject, identified by their self-reported host name.</td>
-    <td>864 (enough for 3 days of reports at the default interval of phone home daemon)</td>
+    <td>Maximum number of records retained in memory for each monitored subject, identified by their self-reported host name.</td>
+    <td>864 (enough for 3 days of records at the default interval of phone home daemon)</td>
 </tr>
 </table>
 
@@ -48,7 +53,7 @@ Here is an example:
 }
 </pre>
 
-When a monitored subject reports their telemetry information by contacting laitos server on this app, their telemetry message
+When a monitored subject sends a telemtry information record by contacting laitos server on this app, their telemetry record
 may optionally include an app command that they would like this server to run. If you wish to enable this , then follow
 [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration for JSON key
 `MessageProcessorFilters`, for example:
@@ -90,11 +95,6 @@ may optionally include an app command that they would like this server to run. I
 ## Usage
 This app is not used in manual ways, instead, the [phome home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry)
 constructs a command intended for this app and transmits it automatically.
-
-The term "monitored subject" refers to the telemetry message sender - the one constructing app command with sender's system information, and may
-be running phone home daemon to send telemetry messages automatically; on the other hand "laitos server" refers to the server host of laitos
-software, the one running daemon programs (web server, DNS server, etc) that are capable of executing app commands, and stores received telemetry
-messages in memory.
 
 For programming reference, the app command is invoked this way:
 
