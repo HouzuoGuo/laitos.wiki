@@ -132,8 +132,8 @@ and system resource usage (memory & disk) to your laitos servers.
 
 Instead of sending telemetry records to all of the servers at the same time, the daemon divides the reporting interval
 by the number of servers, and sends a telemetry record to one at a time at the divided interval. For example, if
-report interval is 300 seconds and there are 10 servers, the daemon will send a telemetry record to the first server,
-wait for 30 seconds, send to the second server, and so on.
+report interval is 300 seconds and there are 10 servers, the daemon will shuffle the server list randomly, send a telemetry
+record to the first server, wait for 30 seconds, send to the second server, and so on.
 
 Use web service [read telemetry records](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
 to read the telemetry records sent by this daemon. A record looks like:
