@@ -179,3 +179,5 @@ service to read telemetry records along with app command execution result.
   [Use one-time-password in place of password PIN](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
 - If the daemon sends telemetry records to your laitos DNS server, then the telemetry record will appear truncated to the
   DNS server, due to DNS protocol limitation, it does not have enough room for a complete telemetry record.
+- In a telemetry record, the host name is shortened to 16 characters maximum. This way the telemetry record transmitted over DNS
+  has room for more fields, and both laitos DNS and laitos web servers see the same shortened host name.
