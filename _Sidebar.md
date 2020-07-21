@@ -28,7 +28,7 @@ Web Service Components
 * [Web browser on a page (PhantomJS)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-web-browser-on-a-page-(PhantomJS))
 * [Desktop on a page (virtual machine)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-desktop-on-a-page-(virtual-machine))
 * [Program health report](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-program-health-report)
-* [Telemetry reports](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-telemetry-reports)
+* [Read telemetry records](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
 
 Apps
 * [Use Twitter](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)

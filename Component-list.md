@@ -137,9 +137,9 @@ The following services are hosted by web server and enabled on your demand:
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-program-health-report" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>Telemetry reports</td>
-        <td>Read phone-home telemetry reports collected by this server.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-telemetry-reports" target="_blank">Link</a></td>
+        <td>Read telemetry records</td>
+        <td>Read phone-home telemetry records collected by this server.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records" target="_blank">Link</a></td>
     </tr>
 </table>
 
@@ -227,7 +227,7 @@ The following services are hosted by web server and enabled on your demand:
     </tr>
     <tr>
         <td>Phone home telemetry handler</td>
-        <td>Read telemetry information fields from input and store them in memory.</td>
+        <td>Read telemetry record fields from input and store them in memory.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler" target="_blank">Link</a></td>
     </tr>
 </table>

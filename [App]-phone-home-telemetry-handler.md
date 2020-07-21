@@ -8,8 +8,9 @@ laitos daemons.
 This app is not used in manual ways, instead:
 - On a monitored subject, the [phome home daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry)
   automatically contacts a laitos server collecting telemetry information by invoking this app on that server.
-- On the laitos server, the [telemetry records web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-telemetry-reports)
-  offers an HTTP interface for reading collected telemetry records and memorising app command for a monitored subject to run.
+- On the laitos server, [read telemetry records](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
+  is a web service that offers an HTTP interface for reading collected telemetry records, and optionally remembering
+  an app command for monitored subject to run.
 
 In this article, the term "monitored subject" refers to the telemetry record sender - the one constructing app command
 with sender's system information, and quite likely running phone home daemon to send telemetry records automatically;

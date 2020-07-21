@@ -53,7 +53,7 @@ The `MessageProcessorServers` array contains details of your laitos server that 
     <td>DNSDomainName</td>
     <td>string</td>
     <td>The domain name of your laitos DNS server that is capable of executing app commands.</td>
-    <td>Either this or HTTPEndpointURLmust be present in this configuration object.</td>
+    <td>Either this or HTTPEndpointURL must be present in this configuration object.</td>
 </tr>
 <tr>
     <td>Password</td>
