@@ -13,9 +13,9 @@ This app is not used in manual ways, instead:
   an app command for monitored subject to run.
 
 In this article, the term "monitored subject" refers to the telemetry record sender - the one constructing app command
-with sender's system information, and quite likely running phone home daemon to send telemetry records automatically;
-on the other hand "laitos server" refers to the server host of laitos software, the one running daemon programs (web
-server, DNS server, etc) that are capable of executing app commands, and stores received telemetry records in memory.
+in order to send a telemetry record with sender's system information; on the other hand "laitos server" refers to the
+server host of laitos software, the one running daemon programs (web server, DNS server, etc) capable of executing app
+commands, and stores received telemetry records in memory.
 
 ## Configuration
 Under JSON object `Features`, construct a JSON object called `MessageProcessor` that has the following properties:

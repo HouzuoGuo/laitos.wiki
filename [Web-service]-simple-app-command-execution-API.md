@@ -16,7 +16,7 @@ Here is an example:
     "HTTPHandlers": {
         ...
 
-        "AppCommandEndpoint": "/very-secret-service-endpoint",
+        "AppCommandEndpoint": "/very-secret-app-command-endpoint",
 
         ...
     },
@@ -31,8 +31,8 @@ The web service is hosted by web server, therefore remember to [run web server](
 ## Usage
 Use a web browser or generic HTTP client such as `curl` to contact the web service:
 
-    curl -X POST 'https://laitos-server.example.com/very-secret-service-endpoint' -F 'cmd=PasswordPIN.s echo hello'
-    curl -X GET 'https://laitos-server.example.com/very-secret-service-endpoint?cmd=PasswordPIN.s+echo+hello'
+    curl -X POST 'https://laitos-server.example.com/very-secret-app-command-endpoint' -F 'cmd=PasswordPIN.s echo hello'
+    curl -X GET 'https://laitos-server.example.com/very-secret-app-command-endpoint?cmd=PasswordPIN.s+echo+hello'
 
 The web service accepts app command from both form submission (`-F`) and query parameter. The HTTP response comes in plain text (`text/plain`), and it
 is subjected to the text linting rules defined in laitos configuration `HTTPFilters`.
