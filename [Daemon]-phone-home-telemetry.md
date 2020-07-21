@@ -140,7 +140,7 @@ to read the telemetry records sent by this daemon. A record looks like:
 
 <pre>
 {
-		"OriginalRequest": {
+    "OriginalRequest": {
         "SubjectIP": "123.123.123.123",
         "SubjectHostName": "my-laptop",
         "SubjectPlatform": "linux-amd64",
@@ -154,10 +154,10 @@ to read the telemetry records sent by this daemon. A record looks like:
             "Result": "",
             "RunDurationSec": 0
         }
-		},
-		"SubjectClientID": "123.123.123.123",
-		"ServerTime": "2020-07-21T06:09:36.989085597Z",
-		"DaemonName": "httpd"
+    },
+    "SubjectClientID": "123.123.123.123",
+    "ServerTime": "2020-07-21T06:09:36.989085597Z",
+    "DaemonName": "httpd"
 },
 </pre>
 
