@@ -25,6 +25,7 @@ app command and put the command response in a "downlink" message for the IoT dev
    the device free access to TTN and hands it a set of credentials that must be by the IoT device's program.
 5. In TTN console, navigate to "Payload Formats", and choose to use a "Custom payload format". In the decoder code,
    write down:
+
        ```
        // from https://github.com/kizniche/ttgo-tbeam-ttn-tracker
        function Decoder(bytes, port) {
