@@ -1,1 +1,44 @@
-todo
+## Introduction
+Hosted by laitos [web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server), the service
+works as an [HTTP integration](https://www.thethingsnetwork.org/docs/applications/http/) method for
+[The Things Network](https://www.thethingsnetwork.org/).
+
+When your LoRa IoT devices run a [The Things Network Mapper compatible](https://ttnmapper.org/) program, this
+web service collects the devices' location data via The Things Network HTTP integration, and stores each location
+point in-memory via the [telemetry handler app](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler),
+making them available for inspection via the [read telemetry records web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records).
+
+Optionally, you may extend the Mapper IoT program to include an app command with each transmission, when the web
+service receives the app command along with IoT device location from "uplink" transmission, it will execute the
+app command and put the command response in a "downlink" message for the IoT device to receive.
+
+## Preparation
+1. Sign up for an account at [The Things Network (TTN)](https://www.thethingsnetwork.org/). The Things Network
+   is an open IoT platform that uses the popular [LoRa (LoRaWAN)](https://en.wikipedia.org/wiki/LoRa) for radio
+   transmission.
+2. Login to [The Things Network Console](https://console.thethingsnetwork.org/) and create an application.
+   An application hands out access key for your LoRa IoT devices that share the same program, same data format,
+   and same set of Internet integration.
+3. Install a [The Things Network Mapper](https://ttnmapper.org/) compatible program to your LoRa IoT device, such
+   as this program made for TTGO T-Beam development board [ttgo-tbeam-ttn-tracker](https://github.com/kizniche/ttgo-tbeam-ttn-tracker).
+4. In TTN console, navigate to "Devices" and register your IoT development device there, the registration grants
+   the device free access to TTN and hands it a set of credentials that must be by the IoT device's program.
+5. In TTN console, navigate to "Payload Formats", and choose to use a "Custom payload format". In the decoder code,
+   write down:
+       ```
+       // from https://github.com/kizniche/ttgo-tbeam-ttn-tracker
+       function Decoder(bytes, port) {
+         var decoded = {};
+         decoded.latitude = ((bytes[0]<<16)>>>0) + ((bytes[1]<<8)>>>0) + bytes[2];
+         decoded.latitude = (decoded.latitude / 16777215.0 * 180) - 90;
+         decoded.longitude = ((bytes[3]<<16)>>>0) + ((bytes[4]<<8)>>>0) + bytes[5];
+         decoded.longitude = (decoded.longitude / 16777215.0 * 360) - 180;
+         var altValue = ((bytes[6]<<8)>>>0) + bytes[7];
+         var sign = bytes[6] & (1 << 7);
+         if(sign) decoded.altitude = 0xFFFF0000 | altValue;
+         else decoded.altitude = altValue;
+         decoded.hdop = bytes[8] / 10.0;
+         decoded.sats = bytes[9];
+         return decoded;
+       }
+       ```
