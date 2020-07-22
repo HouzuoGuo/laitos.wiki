@@ -26,7 +26,6 @@ app command and put the command response in a "downlink" message for the IoT dev
 5. In TTN console, navigate to "Payload Formats", and choose to use a "Custom payload format". In the decoder code,
    write down:
 
-       ```
        // from https://github.com/kizniche/ttgo-tbeam-ttn-tracker
        function Decoder(bytes, port) {
          var decoded = {};
@@ -42,4 +41,5 @@ app command and put the command response in a "downlink" message for the IoT dev
          decoded.sats = bytes[9];
          return decoded;
        }
-       ```
+
+6. todo
