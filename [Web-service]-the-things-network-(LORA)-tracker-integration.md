@@ -4,8 +4,8 @@ works as an [HTTP integration](https://www.thethingsnetwork.org/docs/application
 [The Things Network](https://www.thethingsnetwork.org/).
 
 When your LoRa IoT devices run a [The Things Network Mapper compatible](https://ttnmapper.org/) program, this
-web service collects the devices' location data via The Things Network HTTP integration, and stores each location
-point in-memory via the [telemetry handler app](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler),
+web service collects the devices' location information via The Things Network HTTP integration, and stores each
+location record in-memory via the [telemetry handler app](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler),
 making them available for inspection via the [read telemetry records web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records).
 
 Optionally, you may extend the Mapper IoT program to include an app command with each transmission, when the web
@@ -16,15 +16,16 @@ app command and put the command response in a "downlink" message for the IoT dev
 1. Sign up for an account at [The Things Network (TTN)](https://www.thethingsnetwork.org/). The Things Network
    is an open IoT platform that uses the popular [LoRa (LoRaWAN)](https://en.wikipedia.org/wiki/LoRa) for radio
    transmission.
-2. Login to [The Things Network Console](https://console.thethingsnetwork.org/) and create an application.
-   An application hands out access key for your LoRa IoT devices that share the same program, same data format,
-   and same set of Internet integration.
-3. Install a [The Things Network Mapper](https://ttnmapper.org/) compatible program to your LoRa IoT device, such
-   as this program made for TTGO T-Beam development board [ttgo-tbeam-ttn-tracker](https://github.com/kizniche/ttgo-tbeam-ttn-tracker).
-4. In TTN console, navigate to "Devices" and register your IoT development device there, the registration grants
-   the device free access to TTN and hands it a set of credentials that must be by the IoT device's program.
-5. In TTN console, navigate to "Payload Formats", and choose to use a "Custom payload format". In the decoder code,
-   write down:
+2. Login to [TTN Applications Console](https://console.thethingsnetwork.org/) and create an application. An
+   application hands out access key for your LoRa IoT devices that share the same program, same data format, and
+   same set of Internet integration.
+3. Install a [TTN Mapper](https://ttnmapper.org/) compatible program to your LoRa IoT device, such as this program
+   made for TTGO T-Beam development board [ttgo-tbeam-ttn-tracker](https://github.com/kizniche/ttgo-tbeam-ttn-tracker).
+4. In TTN applications console, navigate to "Devices" and register your IoT development device there, the registration
+   grants the device free access to TTN and hands it a set of credentials that must be by the IoT device's program.
+5. In TTN applications console, navigate to "Payload Formats", and choose to use a "Custom payload format". The decoder
+   interprets individual bytes transmitted by IoT device and transforms them into an enriched data record, write down
+   the following code for the decoder:
 
        // from https://github.com/kizniche/ttgo-tbeam-ttn-tracker
        function Decoder(bytes, port) {
@@ -42,4 +43,72 @@ app command and put the command response in a "downlink" message for the IoT dev
          return decoded;
        }
 
-6. todo
+Optionally, if you with to contribute to the public of world-wide TTN coverage, consider making your IoT device location
+records public by visiting TTN application console, navigate to "Integrations", and add "TTN Mapper" integration.
+
+## Configuration
+Under JSON key `HTTPHandlers`, write a string property called `TheThingsNetworkEndpoint`, value being the URL address
+of the service. The address should be kept a secret, make it difficult to guess.
+
+If you wish to extend the TTN Mapper-compatible program and enable your IOT device to execute app commands on this laitos
+server, then follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration for
+JSON key `HTTPFilters`.
+
+Here is an example setup:
+<pre>
+{
+    ...
+
+    "HTTPHandlers": {
+        ...
+
+        "TheThingsNetworkEndpoint": "/very-secret-ttn-integration",
+
+        ...
+    },
+
+    ...
+
+    "HTTPFilters": {
+        "PINAndShortcuts": {
+            "PIN": "verysecretpassword",
+            "Shortcuts": {
+                "watsup": ".eruntime",
+                "EmergencyStop": ".estop",
+                "EmergencyLock": ".elock"
+            }
+        },
+        "TranslateSequences": {
+            "Sequences": [
+                ["#/", "|"]
+            ]
+        },
+        "LintText": {
+            "CompressSpaces": true,
+            "CompressToSingleLine": true,
+            "KeepVisible7BitCharOnly": true,
+            "MaxLength": 160,
+            "TrimSpaces": true
+        },
+        "NotifyViaEmail": {
+            "Recipients": ["me@example.com"]
+        }
+    },
+    ...
+}
+</pre>
+
+In addition, please enable and configure the [read telemetry record](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
+web service, in order to read the location data sent by your IoT devices.
+
+## Run
+The service is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
+
+## Usage
+1. In TTN applications console, navigate to "Integrations", add a new HTTP integration. Give the integration an identifier name
+   (so called Process ID), choose the default key for Access Key, and use the laitos web service URL there; use "POST" as the
+   HTTP method, and leave Authorization and custom header blank.
+2. Power up your LoRa IoT device(s). In TTN application console, inspect the status of your LoRa IoT device registration, and
+   verify that it is indeed transmitting location data properly.
+3. In web browser, Navigate to laitos web service [read telemetry record](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
+   to read the location records from your IoT devices
