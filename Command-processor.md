@@ -12,6 +12,7 @@ The following daemon components are capable of executing app commands:
 - Web service [simple app command execution API](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-simple-app-command-execution-API)
 - Web service [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook)
 - Web service [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Microsoft-bot-hook)
+- Web service [The Things Network LORA tracker integration](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-the-things-network-LORA-tracker-integration)
 
 During app command invocation, the following actions take place:
 1. The user enters a command, for example, by using the "invoke app command" web service form, or by sending an app command
