@@ -134,5 +134,5 @@ a great deal to be desired, and the downlink coverage is far less than the uplin
 For transmitting app commands from IoT device to laitos server:
 - The web service picks up app commands transmitted by your IoT devices from the transmission's raw bytes, which is why the TTN
   decoder program needs not to be modified to support app command transmission.
-- It is OK to repeatedly transmits the same app command to laitos server to ensure a higher likelihood of successful delivery.
+- It is OK to repeatedly transmit the same app command, doing so in fact ensures a higher likelihood of successful delivery.
   The mechanism that prevents execution of repeated app commands is the same one that powers [phone home telemetry handler](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler)
