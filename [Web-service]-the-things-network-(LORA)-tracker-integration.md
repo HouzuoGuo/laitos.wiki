@@ -51,8 +51,8 @@ Under JSON key `HTTPHandlers`, write a string property called `TheThingsNetworkE
 of the service. The address should be kept a secret, make it difficult to guess.
 
 If you wish to extend the TTN Mapper-compatible program and enable your IOT device to execute app commands on this laitos
-server, then follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration for
-JSON key `HTTPFilters`.
+server, then follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor) to construct configuration
+for JSON key `HTTPFilters`.
 
 Here is an example setup:
 <pre>
@@ -111,4 +111,28 @@ The service is hosted by web server, therefore remember to [run web server](http
 2. Power up your LoRa IoT device(s). In TTN application console, inspect the status of your LoRa IoT device registration, and
    verify that it is indeed transmitting location data properly.
 3. In web browser, Navigate to laitos web service [read telemetry record](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
-   to read the location records from your IoT devices
+   to read the location records from your IoT devices.
+
+If you wish to send app commands from LoRa IoT devices to your laitos server, modify the TTN mapper program running on the IoT
+devices in this way:
+
+1. Leave the transmission of TTN mapper-compatible location payload intact.
+2. Write additional program logic to append app command, completed with password PIN, to the transmitted payload. The original
+   TTN mapper program transmits location data in exactly 10 bytes, so the app command should start at the 11th byte.
+3. In TTN applications console, leave the decoder program intact - the present decoder program continues to successfully decode 
+   location data, the bytes added to payload do not interfere with the decoder.
+3. This web service, upon receiving the transmitted app command, will pick up the app command in addition to location data, and
+   execute the app command using command processor configuration from `HTTPFilters`.
+4. After laitos executes the app command, the web service will ask TTN to transmit the command response to your LoRa IoT devices,
+   TTN calls this "scheduling a downlink message", which will be picked up by your LoRa IoT devices when it makes the next radio
+   transmission.
+
+Be aware that, sending downlink message (the app command reply) is the latest feature of The Things Network, its reliability leaves
+a great deal to be desired, and the downlink coverage is far less than the uplink message.
+
+## Tips
+For transmitting app commands from IoT device to laitos server:
+- The web service picks up app commands transmitted by your IoT devices from the transmission's raw bytes, which is why the TTN
+  decoder program needs not to be modified to support app command transmission.
+- It is OK to repeatedly transmits the same app command to laitos server to ensure a higher likelihood of successful delivery.
+  The mechanism that prevents execution of repeated app commands is the same one that powers [phone home telemetry handler](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler)
