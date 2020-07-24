@@ -19,7 +19,6 @@ Web Service Components
 * [Twilio telephone/SMS hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook)
 * [Microsoft bot hook](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Microsoft-bot-hook)
 * [Recurring commands](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-recurring-commands)
-* [The Things Network LORA tracker integration](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-the-things-network-LORA-tracker-integration)
 * [App command form](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-invoke-app-command)
 * [Simple app command execution API](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-simple-app-command-execution-API)
 * [GitLab browser](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-GitLab-browser)
@@ -30,6 +29,7 @@ Web Service Components
 * [Desktop on a page (virtual machine)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-desktop-on-a-page-(virtual-machine))
 * [Program health report](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-program-health-report)
 * [Read telemetry records](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
+* [The Things Network LORA tracker integration](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-the-things-network-LORA-tracker-integration)
 
 Apps
 * [Use Twitter](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)
