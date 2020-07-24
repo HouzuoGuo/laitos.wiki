@@ -92,11 +92,6 @@ The following services are hosted by web server and enabled on your demand:
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-recurring-commands" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>The Things Network LORA tracker integration</td>
-        <td>Collect location telemetry from your LoRa IoT devices that run The Things Network Mapper program.</td>
-        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-the-things-network-LORA-tracker-integration" target="_blank">Link</a></td>
-    </tr>
-    <tr>
         <td>App command form</td>
         <td>Run app commands via a web form.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-invoke-app-command" target="_blank">Link</a></td>
@@ -145,6 +140,11 @@ The following services are hosted by web server and enabled on your demand:
         <td>Read telemetry records</td>
         <td>Read phone-home telemetry records collected by this server.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records" target="_blank">Link</a></td>
+    </tr>
+    <tr>
+        <td>The Things Network LORA tracker integration</td>
+        <td>Collect location telemetry from your LoRa IoT devices that run The Things Network Mapper program.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-the-things-network-LORA-tracker-integration" target="_blank">Link</a></td>
     </tr>
 </table>
 
