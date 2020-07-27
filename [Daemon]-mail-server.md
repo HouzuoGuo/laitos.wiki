@@ -5,7 +5,7 @@ they are forwarded.
 With additional configuration, the server will execute password-protected app commands from incoming mail, and mail
 command response back to the sender.
 
-For communication secrecy, the server supports StartTLS operation and identifies itself with TLS certificate.
+For communication secrecy, the server supports StartTLS operation and identifies itself with a TLS certificate.
 
 ## Preparation
 In order for an Internet user to successfully send mails to your domain names, they must be covered by a DNS hosting
