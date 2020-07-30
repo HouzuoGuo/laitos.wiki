@@ -101,10 +101,10 @@ If something seems amiss, enable CloudWatch logging in Stage editor, and navigat
 API gateway and Lambda log streams, they may give a clue.
 
 ## Deploy on Amazon Web Service - Elastic Beanstalk
-Amazon Web Service offers Platform-as-a-Service called "ElasticBeanstalk" that automatically manages EC2 instance for you.
+AWS offers a Platform-as-a-Service product "ElasticBeanstalk" that automatically manages EC2 instances for you.
 Here are some tips for using laitos on ElasticBeanstalk:
-- For a personal web server, it is sufficient to use "Single Instance" as environment type. Load balancer is not
-  necessary in this case.
+- For a personal web server, it is sufficient to use "Single Instance" as environment type. Load balancer incurs
+  additional cost and it is often not necessary for a personal web server.
 - ElasticBeanstalk always expects their application to serve a web server on port 5000, otherwise it will consider
   an application (laitos) to be malfunctioning. If your laitos configuration has already set up web server, you must
   start `insecurehttpd` that will automatically listen on port 5000 when it detects ElasticBeanstalk environment.
