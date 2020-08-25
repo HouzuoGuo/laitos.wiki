@@ -2,7 +2,7 @@
 The DNS server daemon is a recursive DNS resolver that provides a safer web experience by blocking most of advertisement
 and malicious domains.
 
-Upon start up and twice a day, the blacklists for advertisement and malicious domains are automatically updated from
+At start up and then once a day, the blacklists for advertisement and malicious domains are automatically updated from
 well-known sources:
 - [malwaredomainlist.com](http://www.malwaredomainlist.com)
 - [someonewhocares.org](http://someonewhocares.org/hosts/hosts)
