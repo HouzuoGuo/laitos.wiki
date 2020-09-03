@@ -1,4 +1,3 @@
-# laitos terminal
 ## Introduction
 The [laitos terminal](https://github.com/HouzuoGuo/laitos/blob/master/laitos-terminal.sh) is a character-based
 user interface for interacting with laitos apps. The program is written in "bash" as a shell script, and contacts
