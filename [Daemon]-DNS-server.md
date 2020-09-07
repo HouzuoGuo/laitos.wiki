@@ -8,6 +8,8 @@ well-known sources:
 - [someonewhocares.org](http://someonewhocares.org/hosts/hosts)
 - [mvps.org](http://winhelp2002.mvps.org)
 - [yoyo.org](http://pgl.yoyo.org)
+- [oisd.nl light hosts list](https://oisd.nl/)
+- [The Block List Project (ransomware/scam/tracking)](https://github.com/blocklistproject/Lists)
 
 Beyond the blacklists, the DNS resolver uses redundant set of secure and trusted public DNS services provided by:
 - [Quad9](https://www.quad9.net)
