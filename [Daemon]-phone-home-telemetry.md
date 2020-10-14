@@ -56,10 +56,10 @@ The `MessageProcessorServers` array contains details of your laitos server that 
     <td>Either this or HTTPEndpointURL must be present in this configuration object.</td>
 </tr>
 <tr>
-    <td>Password</td>
-    <td>string</td>
+    <td>Passwords</td>
+    <td>array of string</td>
     <td>
-      The password PIN expected by your laitos web server or laitos DNS server for executing app commands.
+      Any one (or more) passwords accepted by your laitos web and DNS servers for authorising app command execution.
       <br />
       Telemetry records are sent by executing app commands on laitos server.
     </td>
