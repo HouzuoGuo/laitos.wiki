@@ -83,17 +83,17 @@ Here is a complete example:
         "MessageProcessorServers": [
             {
                 "HTTPEndpointURL": "https://laitos-server-example.com/very-secret-app-command-endpoint"
-                "Password": "MyHTTPFiltersPasswordPIN"
+                "Passwords": ["MyHTTPFiltersPasswordPIN"]
             },
             {
                 "DNSDomainName": "laitos-server-example.com"
-                "Password": "MyDNSFiltersPasswordPIN"
+                "Passwords": ["MyDNSFiltersPasswordPIN"]
             }
         ]
     },
     "PhoneHomeFilters": {
         "PINAndShortcuts": {
-            "PIN": "PhoneHomePasswordPIN",
+            "Passwords": ["PhoneHomePassword"],
             "Shortcuts": {
                 "watsup": ".eruntime",
                 "EmergencyStop": ".estop",
@@ -166,7 +166,7 @@ your laitos server to remotely control this computer. If this optional feature i
 (`PhoneHomeFilters`), then use the same web service [read telemetry records](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
 to store an app command:
 
-    curl 'https://laitos-server.example.com/very-secret-telemetry-retrieval?tohost=SubjectHostName&cmd=PhoneHomePasswordPIN.s+echo+abc'
+    curl 'https://laitos-server.example.com/very-secret-telemetry-retrieval?tohost=SubjectHostName&cmd=PhoneHomePassword.s+echo+abc'
 
 When this daemon sends the next telemetry record, it will pick up the memorised app command and execute it; then when it
 sends a telemetry record again, that record will include the app command along with its execution result. Use the same web
