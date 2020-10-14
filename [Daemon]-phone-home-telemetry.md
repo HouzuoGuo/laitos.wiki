@@ -176,7 +176,7 @@ service to read telemetry records along with app command execution result.
 - The daemon never transmits the password PIN over network , instead, it translates the password PIN into a disposable,
   one-time-password with every telemetry record. This is especially helpful when sending telemetry over DNS, as DNS protocol
   does not use encryption. Read more about this command processor mechanism in
-  [Use one-time-password in place of password PIN](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
+  [Use one-time-password in place of password](https://github.com/HouzuoGuo/laitos/wiki/Command-processor#use-one-time-password-in-place-of-password).
 - If the daemon sends telemetry records to your laitos DNS server, then the telemetry record will appear truncated to the
   DNS server, due to DNS protocol limitation, it does not have enough room for a complete telemetry record.
 - In a telemetry record, the host name is always truncated to 16 characters maximum, and changed to lower case. Both of your
