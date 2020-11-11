@@ -28,10 +28,10 @@ cursor keys to navigate to an app, press Space key to mark it, and start enjoyin
 
 ## Tips
 - The laitos terminal connects to your laitos server over HTTP (or HTTPS), therefore, feel free to leave unrelated port
-  number fields blank in the app configuration, and they will not be probed for connection status test.
-- Be aware that your laitos DNS server configuration may restrict incoming queries to selected IP blocks only, the computer
-- running laitos terminal may or may not be among the permitted IP blocks. Regardless, the terminal does not depend on your
-  laitos DNS server.
+  number fields blank in the app configuration, and they will not be probed for connection status display.
+- Be aware that your laitos DNS server configuration may restrict incoming queries to selected IP blocks only and that
+  may cause the DNS status probe to fail. Do not worry - the status is just display, and will not keep laitos terminal
+  from working.
 - In the app configuration, The "low bandwidth mode" forces usage of HTTP, reducing communication security to ensure that
   the terminal will properly work over a narrowband satellite Internet link.
 - The "low bandwidth mode" has been successfully tested using Inmarsat iSatPhone 2, which provides a narrowband 2400 bit/second
