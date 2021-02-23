@@ -152,18 +152,27 @@ Beyond using AWS as the computing foundation for running laitos server, it may a
 - After completing a round of [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance),
   upload the report of results to S3.
 
-The points of integration are entirely optional, they may be individually enabled as needed. Before enabling any of them, make sure
-to modify the laitos program launch command to specify the region name in `AWS_REGION` environment variable. For example, if the
-command to launch laitos was:
+The points of integration are entirely optional, they may be individually enabled as needed. In order to enable any of them, you have
+to tweak the laitos configuration, program environment and launch command in these ways:
 
-    ./laitos -config my-config.json -daemons httpd
+- Set environment variable `AWS_REGION` to the API name of AWS region in which where all of the involved AWS resources are located.
+  laitos program assumes that the SQS queue, Kinesis Firehose stream, SNS topic, and S3 bucket are located in the same region.
+- Add CLI parameter `-awsinteg` to the command line.
+- Supply AWS access key in one of the several ways:
+  * Via Lambda execution role, ECS task role, or EC2 instance role (also called "instance profile").
+  * Via environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and the optional `AWS_SESSION_TOKEN`.
+  * Via environment variable `AWS_PROFILE` and the credentials file from user's home directory.
+- Tweak the laitos program configuration file to mention the ID or names of the invovled AWS resources.
+
+For example, if the command line for launching laitos was:
+
+    ./laitos -config my-config.json -daemons httpd,maintenance,phonehome
 
 Then change it to (the example specifies Ireland as the region):
 
-    env AWS_REGION=eu-west-1 ./laitos -config my-config.json -daemons httpd
+    env AWS_REGION=eu-west-1 ./laitos -awsinteg -config my-config.json -daemons httpd,maintenance,phonehome
 
-In addition, laitos program assumes that the SQS queue, Kinesis Firehose stream, SNS topic, and S3 bucket are located in the same region
-specified above. Next, tell laitos the AWS resource names/IDs in laitos program configuration:
+And tell laitos the AWS resource names/IDs in its program configuration:
 
 ```
 {
@@ -183,12 +192,7 @@ specified above. Next, tell laitos the AWS resource names/IDs in laitos program 
 ```
 
 Be aware that keeping AWS access key in a configuration file is often an inferior idea, laitos configuration file does not accept
-AWS access keys. There are several ways to supply AWS access key for laitos program to consume AWS' API:
-- Via Lambda execution role, ECS task role, or EC2 instance role (also called "instance profile").
-- Via environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and the optional `AWS_SESSION_TOKEN`.
-- Via environment variable `AWS_PROFILE` and the credentials file from user's home directory.
-
-For detailed instructions on how to supply the access key, check out AWS documentation ["Configuring the AWS SDK for Go"](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html#specifying-credentials)
+AWS access keys. For detailed instructions on how to supply the access key, check out AWS documentation ["Configuring the AWS SDK for Go"](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html#specifying-credentials)
 
 All interactions between laitos and AWS generate info-level log messages for diagnosis and inspection.
 
