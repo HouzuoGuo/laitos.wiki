@@ -151,3 +151,5 @@ Upon receiving the app response in JSON, the phone home daemon will log the comm
 - In general, the app command processor universally used by all laitos apps works in a line-oriented fashion, therefore, if a line break (`\n`) shows
   up in the 4th (app command response) or 6th (comment) field, they must be substituted with ASCII Record Separator (`\x1e`), and laitos will recover
   line breaks from them when decoding the fields.
+- Optionally, the phone-home telemetry can send incoming reports to AWS SQS and SNS. Check out [Cloud Tips - Integration with AWS](https://github.com/HouzuoGuo/laitos/wiki/Cloud-tips)
+  for the usage.

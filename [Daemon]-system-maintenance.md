@@ -146,7 +146,7 @@ laitos works with the following system package managers for installing and updat
 <tr>
     <td>UploadReportToS3Bucket</td>
     <td>string</td>
-    <td>After completing a round of maintenance, send the report of results to this AWS S3 bucket.</td>
+    <td>After completing a round of maintenance, upload the report of results to this AWS S3 bucket.</td>
     <td>(Not used)</td>
     <td>Universal</td>
 </tr>
@@ -172,6 +172,10 @@ Here is an example configuration that keeps system up-to-date, while also checki
     ...
 }
 </pre>
+
+
+If you opt to upload maintenance reports to AWS S3 bucket, please follow the [Cloud Tips - Integrate with AWS](https://github.com/HouzuoGuo/laitos/wiki/Cloud-tips)
+section to give laitos program `AWS_REGION` and access key.
 
 ## Run
 Tell laitos to run periodic system maintenance in the command line:

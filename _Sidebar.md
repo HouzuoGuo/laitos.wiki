@@ -2,6 +2,7 @@ __Table of Contents__
 * [Home](https://github.com/HouzuoGuo/laitos/wiki)
 * [Get started](https://github.com/HouzuoGuo/laitos/wiki/Get-started)
 * [Component list](https://github.com/HouzuoGuo/laitos/wiki/Component-list)
+* [Tips for running on public cloud](https://github.com/HouzuoGuo/laitos/wiki/Cloud-tips)
 * [laitos terminal](https://github.com/HouzuoGuo/laitos/wiki/Laitos-terminal)
 
 Daemon Components
