@@ -35,7 +35,7 @@ Construct the following JSON object and place it under key `DNSDaemon` in config
         <br/>
         The public IP address of your wireless routers, computers, and phones should be listed here.
     </td>
-    <td>(This is a mandatory property without a default value)</td>
+    <td>Empty</td>
 </tr>
 <tr>
     <td>Address</td>
@@ -130,6 +130,9 @@ Regarding usage:
   Internet.
 
 Regarding configuration:
+- Instead of manually figure out your home public IP and placing it into `AllowQueryIPPrefixes`, run [phone-home telemetry daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-phone-home-telemetry)
+  on a computer inside that network (e.g. on a laptop or desktop) and configure the daemon to send reports to this laitos server.
+  The DNS daemon will automatically allow all telemetry subjects to freely send queries.
 - Not all DNS services support TCP for queries. The default forwarders (CloudFlare, Quad9, SafeDNS, OpenDNS) support both
   TCP and UDP equally well.
 - If given, the DNS `Forwarders` will override all default forwarders, and the default forwarders will remain inactive.
@@ -296,7 +299,7 @@ The app command response (string `123` from our example) can be read in the `ANS
 - By default, each app command is given 29 seconds to complete unless the timeout duration is overriden by `PLT`
   command processor mechanism.
 - Recursive DNS resolvers on the public Internet usually expects a query response from laitos in less than 10 seconds.
-  However, in preactice, many app commands take more than 10 seconds to complete, in which case the public recursive
+  However, in practice, many app commands take more than 10 seconds to complete, in which case the public recursive
   DNS resolver will respond to DNS client with an error "(upstream) name server failure". Don't worry - internally,
   laitos patiently waits for the command completion (or time out), and makes the command response ready for immediate
   retrieval when the user invokes the identical app command within 30 seconds of the command completion.

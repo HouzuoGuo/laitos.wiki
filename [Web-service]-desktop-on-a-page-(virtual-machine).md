@@ -80,5 +80,7 @@ To use keyboard:
   to automatically install the software for you.
 - laitos server prefers to use KVM to start the desktop virtual machine as KVM offers enhanced performance. If KVM is not available, laitos
   will fall back to QEMU automatically.
-- The desktop virtual machine works faster with a lightweight Linux distribution ISO medium. The well-known lightweight PuppyLinux works very well, and laitos recommends it by using it as the default ISO download URL.
-- After the virtual machine starts up, it remains running indefinitely until it shuts itself down (e.g. from VM's Start menu), or the user shuts it down forcibly with the "Kill" button from the web controls.
+- The desktop virtual machine works better with a lightweight Linux distribution ISO medium. The well-known lightweight PuppyLinux works very well,
+  and it is used as the default ISO download URL.
+- After the virtual machine starts up, it remains running indefinitely until it shuts itself down (e.g. from VM's Start menu), or the user shuts it
+  down forcibly with the "Kill" button from the web controls.

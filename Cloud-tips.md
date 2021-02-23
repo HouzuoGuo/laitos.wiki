@@ -53,8 +53,8 @@ right away. All flavours of Linux distributions that run on EC2 can run laitos.
 Lambda is the flagship Function-as-a-Service product offered by AWS. As a serverless offering, the product does not support
 general purpose computing. For laitos, lambda can run its web server without having to prepare an EC2 instance manually.
 
-Lambda offers pre-built runtime environment (including Go) with built-in web server. Because laitos runs its own web server,
-we will build a "lambda custom runtime", start with creating a shell script and name it `bootstrap`:
+Even though lambda offers pre-built runtime environment (including Go) with built-in web server, laitos will not be using it
+because laitos runs its own web server, we will build a "lambda custom runtime" by first creating a script and name it `bootstrap`:
 
     #!/bin/sh
     ./laitos -config config.json -daemons insecurehttpd -awslambda
@@ -151,13 +151,14 @@ Beyond using AWS as the computing foundation for running laitos server, it may a
   send the report to SNS (simple notification service).
 - After completing a round of [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance),
   upload the report of results to S3.
+- Use x-ray to trace HTTP requests handled by the laitos web servers.
 
 The points of integration are entirely optional, they may be individually enabled as needed. In order to enable any of them, you have
 to tweak the laitos configuration, program environment and launch command in these ways:
 
 - Set environment variable `AWS_REGION` to the API name of AWS region in which where all of the involved AWS resources are located.
   laitos program assumes that the SQS queue, Kinesis Firehose stream, SNS topic, and S3 bucket are located in the same region.
-- Add CLI parameter `-awsinteg` to the command line.
+- Add CLI parameter `-awsinteg` to the command line. The parameter acts as a master switch to turn on/off all AWS integration features.
 - Supply AWS access key in one of the several ways:
   * Via Lambda execution role, ECS task role, or EC2 instance role (also called "instance profile").
   * Via environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and the optional `AWS_SESSION_TOKEN`.
@@ -193,6 +194,9 @@ And tell laitos the AWS resource names/IDs in its program configuration:
 
 Be aware that keeping AWS access key in a configuration file is often an inferior idea, laitos configuration file does not accept
 AWS access keys. For detailed instructions on how to supply the access key, check out AWS documentation ["Configuring the AWS SDK for Go"](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html#specifying-credentials)
+
+To use x-ray for tracing HTTP requests, turn on the AWS integration master switch with CLI parameter `-awsinteg`, and then install
+the AWS x-ray daemon program on the server host by following [AWS X-Ray Daemon guide](https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.html).
 
 All interactions between laitos and AWS generate info-level log messages for diagnosis and inspection.
 

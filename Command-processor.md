@@ -43,7 +43,8 @@ Mandatory `PINAndShortcuts` - define access password and shortcut command entrie
     <td>Passwords</td>
     <td>array of strings</td>
     <td>
-        Put any of these passwords at the very beginning of app command input to gain access to apps.
+        Put any of the passwords at the very beginning of app command input to gain access to apps.
+        A password consists of letters and numbers. Avoid using spaces and special symbols.
         <br/>
         See "Usage" for more information.
     </td>
@@ -189,6 +190,7 @@ App command looks like:
     Password .app_identifier parameter1 parameter2 parameter3 ...
 
 Where:
+- `Password` is one of the passwords from the `Passwords` array of valid password strings.
 - `.app_identifier` is a short text string that identifies the app to invoke. Pay attention to the mandatory leading `.` dot.
 - Parameters are passed as-is to the specified app as its input.
 
