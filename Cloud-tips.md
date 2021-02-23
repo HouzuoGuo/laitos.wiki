@@ -142,6 +142,48 @@ Here are some tips for using laitos on ElasticBeanstalk:
 
 - Remember to adjust firewall (security group) to open ports for all services (e.g. DNS, SMTP, HTTPS) served by laitos.
 
+## Integrate with AWS Kinesis Firehose, S3, SQS, and SNS
+Beyond using AWS as the computing foundation for running laitos server, it may also integrate with the following AWS products:
+- When a program component emits a warning log message, send the message to SQS (simple queue service).
+- Upon receiving a [phone home telemetry](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler) report,
+  send the report to Kinesis Firehose.
+- Upon receiving a [phone home telemetry](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-phone-home-telemetry-handler) report,
+  send the report to SNS (simple notification service).
+- After completing a round of [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance),
+  send the report of results to S3.
+
+The points of integration are entirely optional, they may also be individually enabled as needed. Before enabling any of them,
+make sure to modify the laitos program launch command to specify the region name in `AWS_REGION` environment variable. For example,
+if the command to launch laitos was:
+
+    ./laitos -config my-config.json -daemons httpd
+
+Then change it to (the example specifies Ireland as the region):
+
+    env AWS_REGION=eu-west-1 ./laitos -config my-config.json -daemons httpd
+
+laitos program assumes that the SQS queue, Kinesis Firehose stream, SNS topic, and S3 bucket are all located in the same region specified
+above. Then, write down a new section in the laitos configuration file:
+
+```
+{
+    "AWSIntegration": {
+        "ForwardMessageProcessorReportsToFirehoseStreamName": "laitos-subject-reports-stream-name",
+        "ForwardMessageProcessorReportsToSNSTopicARN": "arn:aws:sns:eu-west-1:123484198765:laitos-subject-report-topic",
+        "SendWarningLogToSQSURL": "https://sqs.eu-west-1.amazonaws.com/123484198765/laitos-warnings-queue"
+    },
+    ...
+    "Maintenance": {
+        ...
+        "UploadReportToS3Bucket": "laitos-maintenance-report-bucket",
+        ...
+    },
+    ...
+}
+```
+
+All interactions between laitos and AWS generate info-level log messages for diagnosis and inspection.
+
 ## Deploy on Microsoft Azure and Google Compute Engine
 Simply copy laitos program and its data onto a Linux virtual machine and start laitos right away. It is often useful to
 use systemd integration to launch laitos automatically upon system boot. All flavours of Linux distributions supported
@@ -153,3 +195,4 @@ instance, you can be almost certain that it will run laitos smoothly and well.
 
 Beyond AWS, Azure, and GCE, the author of laitos has also successfully deployed it on generic KVM virtual machine,
 OpenStack, Linode, and several cheap hosting services advertised on [lowendbox.com](https://lowendbox.com/).
+

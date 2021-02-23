@@ -46,49 +46,49 @@ laitos works with the following system package managers for installing and updat
     <td>integer</td>
     <td>Run the system maintenance routine regularly at this interval (seconds). It must be greater or equal to 86400 (24 hours).</td>
     <td>86400 - daily maintenance is good enough</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>Recipients</td>
     <td>array of strings</td>
     <td>These Email addresses will receive the maintenance summary report.</td>
     <td>(Not used and print report as output)</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>CheckTCPPorts</td>
     <td>array of "host:ip" strings</td>
     <td>Check that these TCP ports are open on their corresponding host during maintenance routine.</td>
     <td>(Not used)</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>BlockSystemLoginExcept</td>
     <td>array of user name strings</td>
     <td>Disable Linux/Windows system users from logging in, except the names listed here.</td>
     <td>(Not used)</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>DisableStopServices</td>
     <td>array of system service name strings</td>
     <td>Disable Linux/Windows system services by stopping them and preventing them from starting.</td>
     <td>(Not used)</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>EnableStartServices</td>
     <td>array of system service name strings</td>
     <td>Enable Linux/Windows system services by starting them and letting them start at boot time.</td>
     <td>(Not used)</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>InstallPackages</td>
     <td>array of software name strings</td>
     <td>Install and upgrade these Linux/Windows software applications.</td>
     <td>(Not used)</td>
-    <td>All</td>
+    <td>Universal</td>
 </tr>
 <tr>
     <td>BlockPortsExcept</td>
@@ -142,6 +142,13 @@ laitos works with the following system package managers for installing and updat
     <td>Run this bourne-shell script text prior to all other maintenance actions.</td>
     <td>(Not used)</td>
     <td>Linux</td>
+</tr>
+<tr>
+    <td>UploadReportToS3Bucket</td>
+    <td>string</td>
+    <td>After completing a round of maintenance, send the report of results to this AWS S3 bucket.</td>
+    <td>(Not used)</td>
+    <td>Universal</td>
 </tr>
 </table>
 2. Follow [outgoing mail configuration](https://github.com/HouzuoGuo/laitos/wiki/Outgoing-mail-configuration).
