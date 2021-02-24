@@ -33,6 +33,7 @@ Web Service Components
 * [Read telemetry records](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-read-telemetry-records)
 * [Program health report](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-program-health-report)
 * [System process explorer](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-system-process-explorer)
+* [Prometheus metrics exporter](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-prometheus-metrics-exporter)
 
 Apps
 * [Use Twitter](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)

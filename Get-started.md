@@ -143,9 +143,19 @@ Use the following command line options with extra care:
     <td>-awsinteg</td>
     <td>true/false</td>
     <td>
-      Integrate with AWS infrastructure resources such as S3, SNS, SQS, Kinesis Firehose.
+      The master switch for turning on all points of integration with AWS infrastructure resources such as S3, SNS, SQS, Kinesis Firehose.
       <br/>
       See <a href="https://github.com/HouzuoGuo/laitos/wiki/Cloud-tips">cloud deployment tips</a> for the detailed usage.
+    </td>
+</tr>
+<tr>
+    <td>-prominteg</td>
+    <td>true/false</td>
+    <td>
+      The master switch for turning on all points of integration with prometheus metrics exporter.
+      <br/>
+      See <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-prometheus-metrics-exporter">Web service - prometheus metrics exporter</a>
+      for the detailed usage.
     </td>
 </tr>
 <tr>
