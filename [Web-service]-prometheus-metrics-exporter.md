@@ -72,11 +72,11 @@ And try out these for plotting web proxy stats:
   `sum(rate(laitos_httpproxy_response_size_bytes_count[1m])) by (instance)`
 - Bytes transferred to proxy clients per minute, 1-minute running average:
   `sum(rate(laitos_httpproxy_response_size_bytes_sum[1m])) by (instance)`
-- Top 10 proxy destinations by data transfer (total MBs over 3hrs)
+- Top 10 proxy destinations by data transfer (total MBs over 3hrs):
   `topk(10, sum by (host) (rate(laitos_httpproxy_response_size_bytes_sum[180m]))) * 180 * 60 / 1048576`
-- Top 10 proxy destinations by num of connections (total over 3 hours)
+- Top 10 proxy destinations by num of connections (total over 3 hours):
   `topk(10, sum by (host) (rate(laitos_httpproxy_response_size_bytes_count[180m]))) * 180 * 60`
-- Top 10 proxy destinations by connection duration (total seconds over 3 hours)
+- Top 10 proxy destinations by connection duration (total seconds over 3 hours):
   `topk(10, sum by (host) (rate(laitos_httpproxy_handler_duration_seconds_sum[180m]))) * 180 * 60`
 - Size of proxy response across all destinations at 90% quantile, 3-minutes running average:
   `histogram_quantile(0.90, sum(rate(laitos_httpproxy_response_size_bytes_bucket[3m])) by (le, instance))`

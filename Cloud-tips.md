@@ -192,8 +192,8 @@ And tell laitos the AWS resource names/IDs in its program configuration:
 }
 ```
 
-Be aware that keeping AWS access key in a configuration file is often an inferior idea, laitos configuration file does not accept
-AWS access keys. For detailed instructions on how to supply the access key, check out AWS documentation ["Configuring the AWS SDK for Go"](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html#specifying-credentials)
+Be aware that it is often a bad idea to keep AWS access key in a program configuration file, therefore the configuration file
+of laitos does not have AWS access keys. For detailed instructions on how to supply the access key, check out AWS documentation ["Configuring the AWS SDK for Go"](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html#specifying-credentials)
 
 To use x-ray for tracing HTTP requests, turn on the AWS integration master switch with CLI parameter `-awsinteg`, and then install
 the AWS x-ray daemon program on the server host by following [AWS X-Ray Daemon guide](https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.html).
