@@ -16,7 +16,6 @@ Beyond the blacklists, the DNS resolver uses redundant set of secure and trusted
 - [CloudFlare with malware prevention](https://blog.cloudflare.com/introducing-1-1-1-1-for-families/)
 - [OpenDNS](https://www.opendns.com)
 - [AdGuard DNS](https://adguard.com/en/adguard-dns/overview.html)
-- [SafeDNS](https://www.safedns.com)
 
 ## Configuration
 Construct the following JSON object and place it under key `DNSDaemon` in configuration file:
@@ -31,9 +30,11 @@ Construct the following JSON object and place it under key `DNSDaemon` in config
     <td>AllowQueryIPPrefixes</td>
     <td>array of strings</td>
     <td>
-        An array of IP address prefixes such as ["195.1", "123.4.5"] that are allowed to make DNS queries.
+        An array of IP address prefixes such as ["195.1", "123.4.5"] that are allowed to make recursive DNS queries.
         <br/>
         The public IP address of your wireless routers, computers, and phones should be listed here.
+        <br/>
+        This address restriction does not apply to "Invoke app commands via DNS queries".
     </td>
     <td>Empty</td>
 </tr>
@@ -139,7 +140,8 @@ Regarding configuration:
 
 ## Invoke app commands via DNS queries
 Beside offering an ad-free and safe web experience, the DNS server can also invoke app commands via `TXT` queries, this
-enables Internet usage in an environment where DNS usage is unrestricted but Internet access is not available.
+enables users to consume basic Internet features (news, weather, mail, etc) when their network environment restricts Internet access
+but does not restrict DNS usage - which is rather common in inflight-wifi and hotspots behind captive portal.
 
 ### Configuration
 To enable app command execution, follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
@@ -290,7 +292,7 @@ The app command response (string `123` from our example) can be read in the `ANS
   queries.
 - DNS queries are not encrypted, your app command input (including password) and command output will be exposed to
   the public Internet. Only use DNS for app command invocation as a last resort when all other encrypted channels are
-  unavailable.
+  unavailable. Also consider [using one-time-password is place of password](https://github.com/HouzuoGuo/laitos/wiki/Command-processor#use-one-time-password-in-place-of-password).
 - The entire DNS query, including app command, throw-away domain name, and dots in between, may not exceed 254 characters.
 - The app command response from DNS query result has a maximum length of 254 characters.
 - The DNS query response carrying app command response uses a TTL (time-to-live) of 30 seconds, which means, if an
