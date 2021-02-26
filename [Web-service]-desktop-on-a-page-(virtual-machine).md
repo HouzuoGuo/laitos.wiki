@@ -75,6 +75,7 @@ To use keyboard:
   * If you wish to type words such as "Helsinki", enter two sets of keys "h e l s i n k" and then "i".
 
 ## Tips
+- Make the endpoint difficult to guess, this helps to prevent misuse of the service.
 - The local utility port number from configuration is only for internal localhost use. It does not have to be open on your network firewall.
 - laitos server has to have QEMU or KVM installed in order to start the desktop virtual machine. You may rely on [system maintenance](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance)
   to automatically install the software for you.

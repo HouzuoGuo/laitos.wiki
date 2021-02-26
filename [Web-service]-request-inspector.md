@@ -39,4 +39,4 @@ The endpoint will respond with a plain text document, with the following details
 - Request body.
 
 ## Tips
-- Make the endpoint and difficult to guess, this helps to prevent misuse of the service.
+- Make the endpoint difficult to guess, this helps to prevent misuse of the service.

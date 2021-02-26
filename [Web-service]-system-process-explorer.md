@@ -43,8 +43,9 @@ Navigate to `ProcessExplorerEndpoint?pid=N` where `N` is the process ID, the end
 As a special case, by querying `?pid=0`, the endpoint will retrieve status and information for the laitos program itself.
 
 ## Tips
-Very often, useful system performance insights can be obtained by inspecting the resource usage of daemon programs - such as a database program,
+- Make the endpoint difficult to guess, this helps to prevent misuse of the service.
+- Very often, useful system performance insights can be obtained by inspecting the resource usage of daemon programs - such as a database program,
 application server, or laitos program itself. The `SchedulerStatsSum` is especially useful:
-- If there is an unusual increase of time spent on wait-queue disproportion to time spent on run-queue, then the computer host is becoming over-utilised.
-- If there is an unusual increase of involuntary context switches disproportion to voluntary context switches, then the process is either becoming
+  * If there is an unusual increase of time spent on wait-queue disproportion to time spent on run-queue, then the computer host is becoming over-utilised.
+  * If there is an unusual increase of involuntary context switches disproportion to voluntary context switches, then the process is either becoming
   more computing-intensive (in contrast to IO-intensive), or the computer host is becoming over-utilised.

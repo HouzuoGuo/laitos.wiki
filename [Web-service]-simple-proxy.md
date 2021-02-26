@@ -46,7 +46,7 @@ Several seconds after the page loads, two buttons `XY` and `XY-ALL` will appear 
 Click on `XY` or `XY-ALL` button as required, to continue browsing. The buttons will stay on the page.
 
 ## Tips
-- Make the endpoint name difficult to guess, this helps to prevent misuse of the service.
+- Make the endpoint difficult to guess, this helps to prevent misuse of the service.
 - The web proxy does not provide anonymity, and it may fail to properly render sophisticated web pages.
 - Also consider using the [desktop on-a-page (virtual machine)](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-desktop-on-a-page-(virtual-machine))
   to launch a remotely controlled virtual machine and web browser, which is better at rendering sophisticated web pages.
