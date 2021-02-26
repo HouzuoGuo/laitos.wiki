@@ -74,7 +74,7 @@ Assuming that the proxy daemon is listening on the default port 210, perform thi
 server: `curl -L -x http://LaitosServerHostNameOrIP:210 https://github.com`.
 
 If the command runs successfully and gives plenty of HTML output, then the test has successfully passed, and you are ready to use the web proxy
-daemon on personal computing devices.
+on personal computing devices.
 
 ## Usage
 On your personal computing devices (such as phones and laptops), visit OS network settings and then set:
@@ -87,8 +87,11 @@ If presented to you, set these settings too:
 - Use the proxy server except for these addresses: `*.local` and your home router's local domain name.
 - Don't use the proxy server for local (intranet) addresses: Yes
 
-This is entirely optional - if you wish to obtain some insights about data transferred over this proxy and users' browsing habits, such as 
-top N proxy destinations by data transfer and number of connections, then turn on on prometheus integration (`sudo ./laitos -prominteg -config ... -daemons ...httpproxy,httpd,...`)
+For other cases such as Linux command line, set environment variable `http_proxy` and `https_proxy` to `http://LaitosServerHostNameOrIP:Port`.
+Majority of Linux programs obey the two environment variables.
+
+Optionally, if you wish to obtain some insights about data transferred over this proxy and users' browsing habits, such as getting the top N proxy
+destinations by data transfer and number of connections, then turn on on prometheus integration (`sudo ./laitos -prominteg -config ... -daemons ...httpproxy,httpd,...`)
 and enable the web server to serve the [prometheus metrics exporter](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-prometheus-metrics-exporter).
 See the exporter's tips for examples of useful queries as such.
 
