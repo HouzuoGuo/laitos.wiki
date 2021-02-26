@@ -36,7 +36,7 @@ Construct the following JSON object and place it under key `DNSDaemon` in config
         <br/>
         This address restriction does not apply to "Invoke app commands via DNS queries".
     </td>
-    <td>Empty</td>
+    <td>Empty (see also Tips for an alternative)</td>
 </tr>
 <tr>
     <td>Address</td>

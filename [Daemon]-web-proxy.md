@@ -26,7 +26,7 @@ Construct the following JSON object and place it under key `HTTPProxyDaemon` in 
         <br/>
         Visitors that do not belong to any of these CIDRs will be refused proxy service.
     </td>
-    <td>Empty (see also Tips)</td>
+    <td>Empty (see also Tips for an alternative)</td>
 </tr>
 <tr>
     <td>Address</td>
