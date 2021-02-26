@@ -162,6 +162,11 @@ The following services are hosted by web server and enabled on your demand:
         <td>Serve metrics info collected from web server, web proxy server, program resource usage, in prometheus exporter format.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-prometheus-metrics-exporter" target="_blank">Link</a></td>
     </tr>
+    <tr>
+        <td>HTTP request inspector</td>
+        <td>Dump the incoming HTTP request for your inspection.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-request-inspector" target="_blank">Link</a></td>
+    </tr>
 </table>
 
 ## Apps

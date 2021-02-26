@@ -35,6 +35,7 @@ Web Service Components
 * [Program health report](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-program-health-report)
 * [System process explorer](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-system-process-explorer)
 * [Prometheus metrics exporter](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-prometheus-metrics-exporter)
+* [HTTP request inspector](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-request-inspector)
 
 Apps
 * [Use Twitter](https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter)
