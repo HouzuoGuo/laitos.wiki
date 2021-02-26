@@ -1,6 +1,6 @@
 ## Introduction
 The DNS server daemon is a recursive DNS resolver that provides a safer web experience by blocking most of advertisement
-and malicious domains.
+and malicious domains. It is especially useful for personal computing devices (laptops, phones, etc) in a home network.
 
 At start up and then once a day, the blacklists for advertisement and malicious domains are automatically updated from
 well-known sources:
@@ -93,9 +93,9 @@ Tell laitos to run DNS daemon in the command line:
 
     sudo ./laitos -config <CONFIG FILE> -daemons ...,dnsd,...
 
-## Test
-Assuming that daemon listens on port 53, perform the tests from a computer where you will use the ad-blocking DNS server,
-such as home network:
+## Test (Optional)
+Assuming that daemon listens on port 53, perform this tests from a computer where you will be use the ad-blocking DNS server,
+such as a laptop on your home network:
 
 1. Observe successful "Name-Address" answers from the following two system command (for both UDP and TCP):
 
@@ -225,12 +225,13 @@ the record names will become authoritative name server of the first domain name.
     </tr>
 </table>
 
-The setup must have a minimum of two records because very often registrars ask for at least two name servers to be
-assigned to a domain name, for redundancy reasons. Next, visit the registrar of `my-throw-away-domain-example.net`, set
-its name servers to the following:
+Though technically only a single record is required to make this work (e.g. `ns1-for-laitos.my-home-domain-example.net`), most
+domain registrars ask for at least two records (for redundancy reasons), therefore, create 4 of them just in case.
+
+Next, visit the registrar of `my-throw-away-domain-example.net`, go to domain configuration and set the following name servers:
 <table>
     <tr>
-        <th>Registrar Field</th>
+        <th>Domain configuration at registrar</th>
         <th>Value</th>
     </tr>
     <tr>
@@ -238,15 +239,15 @@ its name servers to the following:
         <td>ns1-for-laitos.my-home-domain-example.net</td>
     </tr>
     <tr>
-        <td>Name server 2 (mandatory)</td>
+        <td>Name server 2 (likely mandatory)</td>
         <td>ns2-for-laitos.my-home-domain-example.net</td>
     </tr>
     <tr>
-        <td>Name server 3 (perhaps optional)</td>
+        <td>Name server 3 (likely optional)</td>
         <td>ns3-for-laitos.my-home-domain-example.net</td>
     </tr>
     <tr>
-        <td>Name server 4 (perhaps optional)</td>
+        <td>Name server 4 (likely optional)</td>
         <td>ns4-for-laitos.my-home-domain-example.net</td>
     </tr>
 </table>

@@ -32,11 +32,22 @@ all points of integration with prometheus:
 
     sudo ./laitos -prominteg -config <CONFIG FILE> -daemons ...,httpd,...
 
-The service is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
+The exporter is hosted by web server, therefore remember to [run web server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server#run).
 
 ## Usage
-Install [prometheus](https://prometheus.io/docs/prometheus/latest/installation/) and edit its configuration file (often located at
-`/etc/prometheus/prometheus.yml`), tell prometheus to periodically download the exporter data from this endpoint:
+There are three categories of performance metrics exported by this web service:
+- [Web server (httpd and insecurehttpd)](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server) statistics are always included, such as
+  individual handler's processing duration, response size, time-to-first-byte, etc.
+- When you enable the [web proxy daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-proxy), the exporter will automatically include
+  statistics such as data transfer per proxy destination, number of connections, connection duration, etc.
+- When you enable the [maintenance daemon](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-system-maintenance), the exporter will automatically
+  include laitos program's process statistics such as CPU usage and scheduler performance. These stats rely on Linux (`procfs`).
+
+Next, follow the installation instructions of [prometheus](https://prometheus.io/docs/prometheus/latest/installation/) to install and start the
+prometheus daemon. Feel free to run the daemon on a home desktop, a dedicated server, or on the same computer that runs laitos.
+
+Edit the prometheus configuration file (often located at `/etc/prometheus/prometheus.yml`) and tell it to periodically fetch the exported data from
+the web service's endpoint:
 
 <pre>
 ...

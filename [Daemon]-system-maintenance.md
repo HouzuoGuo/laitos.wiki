@@ -8,7 +8,8 @@ System maintenance tasks comprise:
 - Validate configuration (such as API credentials for Twitter) used by apps and HTTP handlers.
 - Collect latest daemon stats summary and collect latest log entries.
 - Install common system administration and maintenance software using system package manager.
-- Install dependency software of advanced laitos features (such as browser-in-a-browser and VM-in-a-browser) using system package manager.
+- Install dependency software of advanced laitos features (such as browser-in-a-browser and VM-in-a-browser) using
+  system package manager.
 
 (For system security)
 - Install the latest system security updates and keep installed software up to date.
@@ -23,6 +24,8 @@ System maintenance tasks comprise:
 
 (Miscellaneous)
 - Perform connection check on external TCP services (additional configuration required).
+- Collect laitos program resource usage metrics (such as CPU usage and scheduler performance) for the
+  [prometheus metrics exporter web service](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-prometheus-metrics-exporter).
 
 laitos works with the following system package managers for installing and updating system software:
 - `apt-get` (Debian, Ubuntu, etc)

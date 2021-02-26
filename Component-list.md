@@ -32,6 +32,11 @@ the apps.
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-server" target="_blank">Link</a></td>
     </tr>
     <tr>
+        <td>Web proxy server</td>
+        <td>The general purpose web proxy server is capable of handling both HTTP and HTTPS destinations.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-web-proxy" target="_blank">Link</a></td>
+    </tr>
+    <tr>
         <td>Telnet server</td>
         <td>Telnet server provides unencrypted access to all apps via basic tools such HyperTerminal.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-telnet-server" target="_blank">Link</a></td>
