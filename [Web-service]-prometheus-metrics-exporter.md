@@ -58,7 +58,7 @@ scrape_configs:
       scheme: https # or https
       metrics_path: '/my-precious-metrics'
       static_configs:
-          - targets: ['laitos-server.example.com:443', 'another-laitos-server.example.com:80']
+          - targets: ['laitos-server.example.com:443', 'another-laitos-server.example.com:443]
 </pre>
 
 ## Tips
