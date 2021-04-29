@@ -41,7 +41,8 @@ password PIN followed by the app command to run, and send it to laitos server
 over Email.
 
 The laitos server will run the app command and send the command response back to
-the sender.
+the sender in an Email reply. Be aware that satellite service providers often
+truncate this Email reply to ~140 characters in length.
 
 ## By using narrow band IP data
 
@@ -51,8 +52,7 @@ modem, resulting in very limited bandwidth of ~2400 bits/second. General web
 browsing cannot work over such a narrow bandwidth.
 
 Because laitos app commands and responses are extremely compact, they work
-surprisingly well over narrow bandwidth. There are several ways to reach laitos
-server over narrow-band IP data:
+surprisingly well - there are several ways to reach laitos:
 
 -   By using the
     [laitos terminal interface](https://github.com/HouzuoGuo/laitos/wiki/Laitos-terminal).
