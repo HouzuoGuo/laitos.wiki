@@ -56,8 +56,8 @@ I'd love to hear from your feedback, feel free to
 Copyright (C) 2016-February 2021 Houzuo (Howard) Guo <guohouzuo@gmail.com>. All
 rights reserved.
 
-Copyright (C) March 2021- The laitos authors (Google Inc., Houzuo Howard Guo,
-etc). All rights reserved.
+Copyright (C) March 2021- Google Inc. and contributors (Houzuo Howard Guo, etc).
+All rights reserved.
 
 This program is free software subject to the terms of Mozilla Public License, v.
 2.0. You may find the license text in
