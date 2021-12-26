@@ -96,8 +96,8 @@ reachable via both HTTP and HTTPS - if the web server has a TLS certificate.
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>Microsoft bot hook</td>
-        <td>Run app commands on Skype and Cortana via Microsoft Bot Framework.</td>
+        <td>Microsoft chat bot hook</td>
+        <td>Run app commands via Skype and Cortana using Microsoft Bot Framework.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Microsoft-bot-hook" target="_blank">Link</a></td>
     </tr>
     <tr>
@@ -172,12 +172,18 @@ reachable via both HTTP and HTTPS - if the web server has a TLS certificate.
     </tr>
     <tr>
         <td>HTTP request inspector</td>
-        <td>Dump the incoming HTTP request for your inspection.</td>
+        <td>Inspect the incoming HTTP request by repeating it back in the response.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-request-inspector" target="_blank">Link</a></td>
+    </tr>
+    <tr>
+        <td>HTTP request logger</td>
+        <td>Log all incoming HTTP request for inspection.</td>
+        <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-request-logger" target="_blank">Link</a></td>
     </tr>
 </table>
 
 ## Apps
+
 <table>
     <tr>
         <th>Name</th>
@@ -190,7 +196,7 @@ reachable via both HTTP and HTTPS - if the web server has a TLS certificate.
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-Twitter" target="_blank">Link</a></td>
     </tr>
     <tr>
-        <td>Use WolframAlpha</td>
+        <td>Ask WolframAlpha</td>
         <td>Ask about weather and all sorts of questions on WolframAlpha - the computational knowledge engine.</td>
         <td><a href="https://github.com/HouzuoGuo/laitos/wiki/%5BApp%5D-WolframAlpha" target="_blank">Link</a></td>
     </tr>
