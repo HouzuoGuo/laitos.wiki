@@ -40,7 +40,7 @@ Construct the following JSON object and place it under key `DNSDaemon` in JSON c
         Be generous/flexible with the block size - /16 is a good starting point.
         <br/>
         This restriction does not apply to <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)">DNS server (invoke app commands)</a>
-        or <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(TCP-over-DNS)">DNS server (TCP over DNS)</a>
+        or <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(TCP-over-DNS)">DNS server (TCP over DNS)</a>.
     </td>
     <td>Empty</td>
 </tr>
