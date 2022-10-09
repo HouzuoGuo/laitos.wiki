@@ -28,6 +28,8 @@ Web browser --> localhost HTTP(S) proxy --> TCP-over-DNS transport |
 
 [![asciicast](https://asciinema.org/a/526718.svg)](https://asciinema.org/a/526718)
 
+<script id="asciicast-526718" src="https://asciinema.org/a/526718.js" async></script>
+
 ## Configuration
 
 First, add the [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
@@ -221,4 +223,7 @@ Next, change `/etc/resolv.conf`, remove all of the name servers and add
 Please respect and comply with the terms and conditions of your Internet
 service and captive portal service providers.
 
-If the outgoing DNS requests do not appear to go 
+If laitos CLI complains that outgoing DNS requests fail, then there is a small
+likelihood that the automatically calculated segment length (printed at startup)
+is too large. Try shrinking the maximum segment length using the `-proxyseglen`
+CLI parameter.
