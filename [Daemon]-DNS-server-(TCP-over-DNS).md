@@ -28,8 +28,6 @@ Web browser --> localhost HTTP(S) proxy --> TCP-over-DNS transport |
 
 [![asciicast](https://asciinema.org/a/526718.svg)](https://asciinema.org/a/526718)
 
-<script id="asciicast-526718" src="https://asciinema.org/a/526718.js" async></script>
-
 ## Configuration
 
 First, add the [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
@@ -227,3 +225,9 @@ If laitos CLI complains that outgoing DNS requests fail, then there is a small
 likelihood that the automatically calculated segment length (printed at startup)
 is too large. Try shrinking the maximum segment length using the `-proxyseglen`
 CLI parameter.
+
+## Acknowledgements
+
+The idea of tunneling data over DNS took some inspiration from the [yarrick/iodine](https://github.com/yarrick/iodine)
+project. However, while iodine is an IP-over-DNS (layer-3) proxy, laitos DNS
+server implements a TCP-over-DNS (layer-4) proxy.
