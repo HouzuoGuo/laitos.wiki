@@ -7,15 +7,15 @@ is also capable of invoking app commands from `TXT` queries.
 This enables using the entire suite of [laitos apps](https://github.com/HouzuoGuo/laitos/wiki/Component-list#apps)
 (reading the news, checking emails, etc) in a restrictive network where normal
 TCP/IP communication is unavailable - which is rather common with in-flight WiFi
-and hotspots behind capative portal.
+and hotspots with captive portals.
 
-### Configuration
+## Configuration
 
 First, add the [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
-daemon configuration to the JSON config file.
+daemon configuration (`DNSDaemon`) to the JSON config file.
 
 Make sure to specify laitos server(s)' own domain or sub-domain names in
-`MyDomainNames` - laitos will handle `TXT` queries for those domain names on its
+`MyDomainNames` - laitos will handle `TXT` queries for tehse domain names on its
 own, without forwarding them.
 
 Then construct an [app command processr](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
@@ -61,9 +61,9 @@ Here is a complete example:
 }
 </pre>
 
-### Route TXT queries from your domain name to laitos
+## Route TXT queries from your domain name to laitos DNS server
 
-#### For an apex domain (laitos-example.com)
+### For an apex domain (laitos-example.com)
 
 The laitos DNS server automatically serves a number of records for an APEX
 domain - SOA, NS, and address records for the NS.
@@ -79,7 +79,7 @@ Next, configure "glue records" for the name servers - seek information from the
 registrar's support if needed. Add glue records for all 4 name servers and point
 to your laitos server's public IP.
 
-#### For a sub-domain (sub.laitos-example.com)
+### For a sub-domain (sub.laitos-example.com)
 
 Create the following records in the parent zone (e.g. `laitos-example.com`):
 
@@ -148,7 +148,7 @@ The command response goes into the DNS answer section. The answer uses a
 time-to-live of 30 seconds, which means repeating the same command within 30
 seconds will produce stale result.
 
-### Tips
+## Tips
 
 General tips:
 
