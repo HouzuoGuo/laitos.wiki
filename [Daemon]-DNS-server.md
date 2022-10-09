@@ -15,12 +15,14 @@ The domain blacklists are automatically updated from these sources:
 
 At the same time, the DNS server daemon is also capable of:
 
-- Executing app commands via exchanging TXT records - [DNS server (invoke app commands)](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)).
+- Invoking app commands via exchanging TXT records - [DNS server (invoke app commands)](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)).
 - Tunneling TCP traffic over DNS queries - [DNS server (TCP over DNS)](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(TCP-over-DNS)).
 
 ## Configuration
 
-Construct the following JSON object and place it under key `DNSDaemon` in JSON config file:
+Construct the following JSON object and place it under key `DNSDaemon` in the
+JSON config file:
+
 <table>
 <tr>
     <th>Property</th>
@@ -33,13 +35,13 @@ Construct the following JSON object and place it under key `DNSDaemon` in JSON c
     <td>array of CIDR blocks</td>
     <td>
         An array of client network address blocks in CIDR notation. The laitos
-        DNS server will only process requests from clients of these CIDR blocks.
+        DNS server will only process recursive queries from these CIDR blocks.
         <br/>
         Your ISP may assign a random public IP IP from a larger block to your
         home network. Find out your public IP from Google (<a href="https://www.google.com/search?q=what+is+my+ip">What is my IP</a>).
         Be generous/flexible with the block size - /16 is a good starting point.
         <br/>
-        This restriction does not apply to <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)">DNS server (invoke app commands)</a>
+        This restriction does not apply to non-recursive queries, such as <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)">DNS server (invoke app commands)</a>
         or <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(TCP-over-DNS)">DNS server (TCP over DNS)</a>.
     </td>
     <td>Empty</td>
@@ -51,7 +53,8 @@ Construct the following JSON object and place it under key `DNSDaemon` in JSON c
         The laitos DNS server's own domain names.
         This is used by <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)">DNS server (invoke app commands)</a>
         and <a href="https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(TCP-over-DNS)">DNS server (TCP over DNS)</a>
-        to determine whether to handle a query or send it to a forwarder.
+        to determine whether to handle a query on its own or send it to a
+        forwarder.
     </td>
     <td>Empty</td>
 </tr>
@@ -134,7 +137,7 @@ are automatically allowed to use the DNS server without restrictions.
 
 ## Run
 
-Tell laitos to run DNS daemon in the command line:
+Run the DNS daemon by specifying it in the laitos command line:
 
     sudo ./laitos -config <CONFIG FILE> -daemons ...,dnsd,...
 

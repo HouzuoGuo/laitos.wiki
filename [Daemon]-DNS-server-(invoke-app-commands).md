@@ -1,18 +1,35 @@
-## Invoke app commands via DNS queries
-Beside offering an ad-free and safe web experience, the DNS server can also invoke app commands via `TXT` queries, this
-enables users to consume basic Internet features (news, weather, mail, etc) when their network environment restricts Internet access
-but does not restrict DNS usage - which is rather common in inflight-wifi and hotspots behind captive portal.
+## Introduction
+
+In addition to providing your home network a safer and cleaner web experience,
+the [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
+is also capable of invoking app commands from `TXT` queries.
+
+This enables using the entire suite of [laitos apps](https://github.com/HouzuoGuo/laitos/wiki/Component-list#apps)
+(reading the news, checking emails, etc) in a restrictive network where normal
+TCP/IP communication is unavailable - which is rather common with in-flight WiFi
+and hotspots behind capative portal.
 
 ### Configuration
-To enable app command execution, follow [command processor](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
-to construct configuration for JSON key `DNSFilters`, for example:
+
+First, add the [DNS server](https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server)
+daemon configuration to the JSON config file.
+
+Make sure to specify laitos server(s)' own domain or sub-domain names in
+`MyDomainNames` - laitos will handle `TXT` queries for those domain names on its
+own, without forwarding them.
+
+Then construct an [app command processr](https://github.com/HouzuoGuo/laitos/wiki/Command-processor)
+under key `DNSFilters` in the JSON config file.
+
+Here is a complete example:
 
 <pre>
 {
     ...
 
     "DNSDaemon": {
-        "AllowQueryIPPrefixes": ["195", "35.196", "35.158.249.12"]
+        "AllowQueryFromCidrs": ["35.196.0.0/16", "37.228.0.0/16"],
+        "MyDomainNames": ["my-laitos-server.com", "my-laitos-server.net"]
     },
     "DNSFilters": {
         "PINAndShortcuts": {
@@ -44,18 +61,27 @@ to construct configuration for JSON key `DNSFilters`, for example:
 }
 </pre>
 
-### Prepare domain names
-Next, designate two domain names (sub-domains do not help) under your control to participate in the next stage of
-setup:
-1. The first domain name is a throw-away domain name, it will offer app command execution capability, but will not
-   be able to host other services such as web server and mail server.
-   As an example: `my-throw-away-domain-example.net`
-2. The second domain will provide name server resolution for the first domain name and can host web and mail services as
-   usual. As an example: `my-home-domain-example.net`
+### Route TXT queries from your domain name to laitos
 
-Prepare between two and four type `A` DNS records on the second domain name, point the records to laitos DNS server,
-the record names will become authoritative name server of the first domain name. For example, pretending that
-`123.234.123.234` is laitos DNS server, create the following DNS records for `my-home-domain-example.net`:
+#### For an apex domain (laitos-example.com)
+
+The laitos DNS server automatically serves a number of records for an APEX
+domain - SOA, NS, and address records for the NS.
+
+Visit your domain registrar and configure these name servers for the domain:
+
+- `ns1.laitos-example.com`
+- `ns2.laitos-example.com`
+- `ns3.laitos-example.com`
+- `ns4.laitos-example.com`
+
+Next, configure "glue records" for the name servers - seek information from the
+registrar's support if needed. Add glue records for all 4 name servers and point
+to your laitos server's public IP.
+
+#### For a sub-domain (sub.laitos-example.com)
+
+Create the following records in the parent zone (e.g. `laitos-example.com`):
 
 <table>
     <tr>
@@ -64,106 +90,77 @@ the record names will become authoritative name server of the first domain name.
         <th>Value</th>
     </tr>
     <tr>
-        <td>ns1-for-laitos.my-home-domain-example.net</td>
-        <td>A</td>
-        <td>123.234.123.234</td>
+        <td>sub.laitos-example.com</td>
+        <td>NS</td>
+        <td>ns-sub.laitos-example.com</td>
     </tr>
     <tr>
-        <td>ns2-for-laitos.my-home-domain-example.net</td>
+        <td>ns-sub.laitos-example.com</td>
         <td>A</td>
-        <td>123.234.123.234</td>
-    </tr>
-    <tr>
-        <td>ns3-for-laitos.my-home-domain-example.net</td>
-        <td>A</td>
-        <td>123.234.123.234</td>
-    </tr>
-    <tr>
-        <td>ns4-for-laitos.my-home-domain-example.net</td>
-        <td>A</td>
-        <td>123.234.123.234</td>
+        <td>(your laitos server's public IP)</td>
     </tr>
 </table>
 
-Though technically only a single record is required to make this work (e.g. `ns1-for-laitos.my-home-domain-example.net`), most
-domain registrars ask for at least two records (for redundancy reasons), therefore, create 4 of them just in case.
+## Run
 
-Next, visit the registrar of `my-throw-away-domain-example.net`, go to domain configuration and set the following name servers:
-<table>
-    <tr>
-        <th>Domain configuration at registrar</th>
-        <th>Value</th>
-    </tr>
-    <tr>
-        <td>Name server 1 (mandatory)</td>
-        <td>ns1-for-laitos.my-home-domain-example.net</td>
-    </tr>
-    <tr>
-        <td>Name server 2 (likely mandatory)</td>
-        <td>ns2-for-laitos.my-home-domain-example.net</td>
-    </tr>
-    <tr>
-        <td>Name server 3 (likely optional)</td>
-        <td>ns3-for-laitos.my-home-domain-example.net</td>
-    </tr>
-    <tr>
-        <td>Name server 4 (likely optional)</td>
-        <td>ns4-for-laitos.my-home-domain-example.net</td>
-    </tr>
-</table>
+App commands execution is built into the DNS server daemon. Run the DNS daemon
+by specifying it in the laitos command line:
 
-The DNS changes made above will take couple of hours to propagate through the Internet.
+    sudo ./laitos -config <CONFIG FILE> -daemons ...,dnsd,...
 
-### Invoke app command
-First, prepare the app command that is about to run:
-1. Compose an app command, e.g. `mypassword.s echo 123`
-2. Substitute all numbers and symbols with [DTMF input sequence table](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook#usage).
-   e.g. `mypassword1420s0echo0110120130`
-3. Prepend the app command with an underscore `_` as prefix, e.g. `_mypassword1420s0echo0110120130`
-4. If the command is longer than 63 characters, split it into segments of less than 63 characters each, and concatenate
-   the segments with a dot, e.g. `_mypassword.1420s0.echo0110120130`. You pay split the command even if it is already
-   sufficiently short.
-5. Append the throw-away domain name at the end, e.g. `_mypassword.1420s0.echo0110120130.my-throw-away-domain-example.net`.
+## Usage
 
-From any computer, mobile phone, or tablet, send the name query as a TXT record query. For example via via the `dig`
-command on Linux:
+To invoke an app command, it needs to be transformed into a `TXT` DNS query:
 
-    dig -t TXT _mypassword.1420s0.echo0110120130.my-throw-away-domain-example.net +timeout=30
-    ; <<>> DiG 9.9.4-RedHat-9.9.4-61.amzn2.1.1 <<>> -t TXT _mypassword.1420s0.echo0110120130.my-throw-away-domain-example.net
+1. Compose the app command, e.g. `mypassword.s echo 123` (run shell command
+   `echo 123`).
+2. Substitute all numbers and symbols with the [DTMF input sequence table](https://github.com/HouzuoGuo/laitos/wiki/%5BWeb-service%5D-Twilio-telephone-SMS-hook#usage).
+   e.g. `mypassword1420s0echo0110120130`.
+3. Use the prefix `_` with the app command, e.g.
+   `_mypassword1420s0echo0110120130`.
+4. If the command is longer than 63 characters, split it into individual
+   segments of less than 63 characters each, and concatenate
+   the segments with a dot, e.g. `_mypassword.1420s0.echo0110120130`.
+5. Append the laitos (sub-)domain name at the end, e.g.
+    `_mypassword.1420s0.echo0110120130.sub.laitos-example.com`.
+
+The query is now ready. Send the query using a command line tool such as `dig`:
+
+    > dig -t TXT _mypassword.1420s0.echo0110120130.sub.laitos-example.com +timeout=30
+    ; <<>> DiG 9.9.4-RedHat-9.9.4-61.amzn2.1.1 <<>> -t TXT _mypassword.1420s0.echo0110120130.sub.laitos-example.com
     ;; global options: +cmd
     ;; Got answer:
     ;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 33180
     ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 0
     
     ;; QUESTION SECTION:
-    ;_mypassword.1420s0.echo0110120130.my-throw-away-domain-example.net. IN TXT
+    ;_mypassword.1420s0.echo0110120130.sub.laitos-example.com. IN TXT
     
     ;; ANSWER SECTION:
-    _mypassword.1420s0.echo0110120130.my-throw-away-domain-example.net. 30 IN TXT "123"
+    _mypassword.1420s0.echo0110120130.sub.laitos-example.com. 30 IN TXT "123"
     
     ;; Query time: 29 msec
     ;; SERVER: 10.12.0.2#53(10.12.0.2)
     ;; WHEN: Mon Feb 25 18:41:51 UTC 2019
     ;; MSG SIZE  rcvd: 167
 
-The app command response (string `123` from our example) can be read in the `ANSWER SECTION`.
+The command response goes into the DNS answer section. The answer uses a
+time-to-live of 30 seconds, which means repeating the same command within 30
+seconds will produce stale result.
 
 ### Tips
 
 General tips:
 
-- Respect and comply with the terms and policies imposed by your Internet
-  service provider in regards to usage of DNS queries.
+- Respect and comply with the terms and conditions of your Internet service
+  and captive portal service providers.
 - The entire DNS query - including the app command, the dedicated domain name,
-  and dots in between DNS labels, may not exceed 254 characters.
-  * The app command response will be truncated to a maximum length of 254
-    characters as well.
+  and dots in between DNS labels, may not exceed 254 characters. The command
+  response (answer) will be automatically truncated to a maximum of 254
+  characters.
 
 Regarding timing:
 
-- The app command response uses a TTL (time-to-live) of 30 seconds, which means
-  identical app command executed within the 30 seconds time span will likely
-  receive a cached response.
 - By default, each app command is given 29 seconds to complete unless the
   timeout duration is overridden by `PLT` command processor mechanism.
 - When an app command takes longer than ~5 seconds to complete, the recursive
