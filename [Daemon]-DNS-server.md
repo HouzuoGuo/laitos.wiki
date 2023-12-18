@@ -1,12 +1,12 @@
 ## Introduction
 
-The DNS server daemon can simultaneously serve as:
+The DNS server daemon simultaneously serves as:
 
-- An authoritative DNS server for configured domain names, responding to SOA,
-  NS, MX, and address queries. MX and address responses point to the server's
-  own IP.
+- An authoritative DNS server for configured domain names (`MyDomainNames`),
+  responding to SOA, NS, MX, and address queries. MX and address responses point
+  to the server's own public IP.
 - A stub resolver that blocks advertising and malicious domains for home
-  networks.
+  networks (`AllowQueryFromCidrs`).
 - Handle TXT queries as the [carrier of app command invocation](<https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(invoke-app-commands)>).
 - Handle query types for [TCP-over-DNS traffic tunnel](<https://github.com/HouzuoGuo/laitos/wiki/%5BDaemon%5D-DNS-server-(TCP-over-DNS)>).
 
