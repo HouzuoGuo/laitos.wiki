@@ -187,29 +187,47 @@ Here is a minimal example:
         "CustomRecords": {
             "altn.example.com": {
                 "A": {
-                    "Addresses": ["1.1.1.1", "2.2.2.2"]
+                    "Addresses": [
+                        "1.1.1.1",
+                        "2.2.2.2"
+                    ]
+                },
+                "MX": [
+                    {
+                        "Host": "mx1.altn.example.com",
+                        "Pref": 1
+                    },
+                    {
+                        "Host": "mx2.altn.example.com",
+                        "Pref": 2
+                    }
+                ],
+                "NS": {
+                    "Names": [
+                        "ns1.altn.example.com",
+                        "ns2.altn.example.com"
+                    ]
                 },
                 "TXT": {
                     "Entries": [
                         "v=spf1 mx a mx:mx1.altn.example.com mx:mx2.altn.example.com ?all",
-                        "google-site-verification=xxxx_yyyy",
+                        "google-site-verification=xxxx_yyyy"
                     ]
-                },
-                "MX":[
-                    {"Host":"mx1.altn.example.com", "Pref": 1},
-                    {"Host":"mx2.altn.example.com", "Pref": 2}
-                ],
-                "NS": {
-                    "Names": ["ns1.altn.example.com", "ns2.altn.example.com"]
                 }
             },
             "mx1.altn.example.com": {
-                "A": {"CanonicalName": "mx2.altn.example.com"}
+                "A": {
+                "CanonicalName": "mx2.altn.example.com"
+                }
             },
             "mx2.altn.example.com": {
-                "AAAA": ["2900:4b11:d822:4f33:6844:fe55:cb66:6777"]
+                "AAAA": {
+                    "Addresses": [
+                        "2900:4b11:d822:4f33:6844:fe55:cb66:6777"
+                    ]
+                }
             }
-        }
+        },
     },
 
     ...
